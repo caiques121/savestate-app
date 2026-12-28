@@ -1,9 +1,9 @@
-const CACHE_NAME = 'zerafila-v3';
+const CACHE_NAME = 'zerafila-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon.svg?v=2'
 ];
 
 self.addEventListener('install', (event) => {
