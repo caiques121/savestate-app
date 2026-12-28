@@ -1,19 +1,18 @@
 {
-  "name": "ZeraFila — Backlog de Jogos",
-  "short_name": "ZeraFila",
-  "description": "Organize seu backlog de jogos, acompanhe horas e decida o que jogar agora.",
+  "name": "SaveState — Backlog de Jogos",
+  "short_name": "SaveState",
+  "description": "Organize seu backlog de jogos em dark mode, local-first e sem login.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#09090B",
   "theme_color": "#09090B",
   "orientation": "portrait",
   "icons": [
-  {
-    "src": "./icon.svg?v=2",
-    "sizes": "any",
-    "type": "image/svg+xml",
-    "purpose": "any maskable"
-  }
-]
-
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

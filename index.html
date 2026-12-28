@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#09090B">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="ZeraFila">
+  <meta name="apple-mobile-web-app-title" content="SaveState">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>ZeraFila — Backlog de Jogos</title>
+  <title>SaveState — Backlog de Jogos</title>
   <style>
     :root {
       --bg: #09090B;
@@ -652,7 +652,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-brand">
-      <h2>ZeraFila</h2>
+      <h2>SaveState</h2>
       <p>Ferramentas, backup e manutenção</p>
     </div>
 
@@ -690,7 +690,7 @@
     <div class="header-left">
       <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
       <div style="min-width:0;">
-        <h1 id="pageTitle">ZeraFila</h1>
+        <h1 id="pageTitle">SaveState</h1>
         <p id="pageSub">Conheça o app e organize seu backlog</p>
       </div>
     </div>
@@ -734,7 +734,7 @@
       </p>
     </section>
 
-    <div class="home-section-title">Entenda os dois tempos no ZeraFila</div>
+    <div class="home-section-title">Entenda os dois tempos no SaveState</div>
     <div class="home-grid">
       <div class="feature-card">
         <div class="feature-ico">🎮</div>
@@ -748,7 +748,7 @@
       </div>
     </div>
 
-    <div class="home-section-title">O que torna o ZeraFila diferente</div>
+    <div class="home-section-title">O que torna o SaveState diferente</div>
     <div class="home-grid">
       <div class="feature-card">
         <div class="feature-ico">📱</div>
@@ -785,13 +785,13 @@
     <section class="home-psn-card">
       <h3>🎮 Conectando com a PlayStation</h3>
       <p>
-        Quer puxar automaticamente suas <strong>horas jogadas</strong> e capas da PSN? Você só precisa informar seu token temporário <strong>NPSSO</strong>. O passo a passo está mastigado — e se não quiser conectar nada, o ZeraFila continua funcionando normalmente.
+        Quer puxar automaticamente suas <strong>horas jogadas</strong> e capas da PSN? Você só precisa informar seu token temporário <strong>NPSSO</strong>. O passo a passo está mastigado — e se não quiser conectar nada, o SaveState continua funcionando normalmente.
       </p>
       <a class="home-link-btn" href="./guia.html">📖 Ler o Guia Completo e Segurança</a>
     </section>
 
     <div class="home-footer">
-      <strong>ZeraFila</strong> — Feito para quem quer menos lista e mais jogos zerados.<br>
+      <strong>SaveState</strong> — Feito para quem quer menos lista e mais jogos zerados.<br>
       Use o menu lateral <code>☰</code> para ferramentas (JSON de horas, PSN), backup em HTML e manutenção.
     </div>
   </main>
@@ -935,7 +935,7 @@
   <div class="modal-backdrop" id="resetModalBackdrop" onclick="if(event.target===this) closeResetModal()">
     <div class="modal modal-danger">
       <h3 style="color:#FCA5A5;">⚠️ Limpar todos os dados?</h3>
-      <p class="modal-sub">Tem certeza? Esta ação é <strong>irreversível</strong> e vai reiniciar o ZeraFila completamente do zero, como se fosse o seu primeiro acesso.</p>
+      <p class="modal-sub">Tem certeza? Esta ação é <strong>irreversível</strong> e vai reiniciar o SaveState completamente do zero, como se fosse o seu primeiro acesso.</p>
       <ul class="danger-list">
         <li>Todos os jogos cadastrados (Em progresso, Backlog e Concluídos) serão apagados.</li>
         <li>Horas jogadas (PSN), Horas de Campanha do Jogo, ordem da fila e datas de conclusão serão perdidas.</li>
@@ -955,9 +955,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'zerafila_games_v1';
-    const COLLAPSED_KEY = 'zerafila_collapsed_v1';
-    const PSN_KEY = 'zerafila_psn_npsso';
+    const STORAGE_KEY = 'SaveState_games_v1';
+    const COLLAPSED_KEY = 'SaveState_collapsed_v1';
+    const PSN_KEY = 'SaveState_psn_npsso';
 
     let games = [];
     let currentFilter = 'all';
@@ -1163,7 +1163,7 @@
       document.getElementById('headerAddBtn').style.display = isCatalog ? 'inline-block' : 'none';
 
       if (isHome) {
-        document.getElementById('pageTitle').innerText = 'ZeraFila';
+        document.getElementById('pageTitle').innerText = 'SaveState';
         document.getElementById('pageSub').innerText = 'Conheça o app e organize seu backlog';
       } else if (isCatalog) {
         document.getElementById('pageTitle').innerText = 'Catálogo';
@@ -1325,7 +1325,7 @@
           order: games.length,
           psn: null
         });
-        showToast('Jogo adicionado ao ZeraFila.');
+        showToast('Jogo adicionado ao SaveState.');
       }
 
       saveState();
@@ -1377,7 +1377,7 @@
     // Backup HTML Seguro
     function exportBackupHtml() {
       const payload = {
-        app: "ZeraFila",
+        app: "SaveState",
         version: 1,
         exportedAt: new Date().toISOString(),
         games: games
@@ -1392,9 +1392,9 @@
         return '<tr><td><strong>' + escapeHtml(g.title) + '</strong></td><td>' + escapeHtml(g.status) + '</td><td>' + psnH + '</td><td>' + est + '</td></tr>';
       }).join('\n');
 
-      const html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Backup ZeraFila</title>' +
+      const html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Backup SaveState</title>' +
         '<style>body{margin:0;padding:28px 16px;background:#09090B;color:#FAFAFA;font-family:-apple-system,sans-serif}.wrap{max-width:780px;margin:0 auto}table{width:100%;border-collapse:collapse;background:#121215;border-radius:12px;overflow:hidden;margin-top:16px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px}th{background:#18181B;color:#A1A1AA;font-size:11px;text-transform:uppercase}</style>' +
-        '</head><body><div class="wrap"><h1>ZeraFila — Backup</h1><p style="color:#A1A1AA">' + games.length + ' jogos • ' + doneCount + ' zerados • ' + totalHours + 'h jogadas (PSN)</p>' +
+        '</head><body><div class="wrap"><h1>SaveState — Backup</h1><p style="color:#A1A1AA">' + games.length + ' jogos • ' + doneCount + ' zerados • ' + totalHours + 'h jogadas (PSN)</p>' +
         '<table><thead><tr><th>Jogo</th><th>Status</th><th>Jogadas (PSN)</th><th>Campanha</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '<script id="backlog-backup-data" type="application/json">' + safeJson + '<\/script></body></html>';
 
@@ -1404,7 +1404,7 @@
       const d = new Date();
       const pad = n => String(n).padStart(2, '0');
       a.href = url;
-      a.download = 'ZeraFila_Backup_' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.html';
+      a.download = 'SaveState_Backup_' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.html';
       a.click();
       URL.revokeObjectURL(url);
       showToast('Backup HTML exportado.');
