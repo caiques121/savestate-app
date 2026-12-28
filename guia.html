@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZeraFila — Guia Completo & Segurança</title>
+  <title>SaveState — Guia Completo & Segurança</title>
   <style>
     :root {
       --bg: #09090B;
@@ -134,15 +134,15 @@
   <div class="wrap">
     <div class="top-bar">
       <div class="brand">
-        <img src="./icon.svg" alt="ZeraFila" onerror="this.style.display='none'">
-        <span>ZeraFila</span>
+        <img src="./icon.svg" alt="SaveState" onerror="this.style.display='none'">
+        <span>SaveState</span>
       </div>
       <a class="back-btn" href="./index.html">← Voltar para o App</a>
     </div>
 
     <div class="hero">
       <div class="eyebrow">Manual Oficial</div>
-      <h1>Guia Completo do ZeraFila</h1>
+      <h1>Guia Completo do SaveState</h1>
       <p>Tudo o que você precisa para instalar, organizar seu backlog, usar gestos rápidos, fazer backup seguro e entender como funciona o token da PlayStation Network (NPSSO) com transparência total.</p>
       <div class="toc">
         <a href="#instalar">1. Instalar como App</a>
@@ -155,12 +155,12 @@
     </div>
 
     <section id="instalar">
-      <h2>1. Instalar o ZeraFila no celular (PWA)</h2>
-      <p>O ZeraFila funciona como um aplicativo nativo em tela cheia, sem ocupar espaço e sem precisar baixar da App Store ou Play Store:</p>
+      <h2>1. Instalar o SaveState no celular (PWA)</h2>
+      <p>O SaveState funciona como um aplicativo nativo em tela cheia, sem ocupar espaço e sem precisar baixar da App Store ou Play Store:</p>
       <div class="grid-2">
         <div class="mini-card">
           <h4>iPhone (Safari)</h4>
-          <p>1. Abra o link do ZeraFila no <strong>Safari</strong>.<br>2. Toque no ícone de <strong>Compartilhar</strong>.<br>3. Escolha <strong>Adicionar à Tela de Início</strong> e confirme.</p>
+          <p>1. Abra o link do SaveState no <strong>Safari</strong>.<br>2. Toque no ícone de <strong>Compartilhar</strong>.<br>3. Escolha <strong>Adicionar à Tela de Início</strong> e confirme.</p>
         </div>
         <div class="mini-card">
           <h4>Android (Chrome)</h4>
@@ -189,7 +189,7 @@
 
     <section id="sugestoes">
       <h2>3. Como funciona a tela "Próxima Sugestão"</h2>
-      <p>Pelo menu lateral <code>☰</code> → <strong>Próxima Sugestão</strong>, o ZeraFila analisa os jogos que possuem <strong>tempo estimado preenchido</strong> e separa sua fila em quatro grupos:</p>
+      <p>Pelo menu lateral <code>☰</code> → <strong>Próxima Sugestão</strong>, o SaveState analisa os jogos que possuem <strong>tempo estimado preenchido</strong> e separa sua fila em quatro grupos:</p>
       <ul>
         <li><strong>Falta pouco pra zerar:</strong> jogos em andamento com 5h ou mais jogadas (e jogados nos últimos 3 meses), ordenados pelo que está mais perto do fim.</li>
         <li><strong>Começar do Zero — Curto (até 15h):</strong> ideais para zerar em um fim de semana.</li>
@@ -198,7 +198,7 @@
       </ul>
       <div class="callout c-blue">
         <strong>Regra inteligente dos 3 meses</strong>
-        Se você tem um jogo parado há mais de 3 meses ou com menos de 5 horas jogadas, o ZeraFila sugere ele em <em>Começar do Zero</em> com o selo <em>Recomeçar</em>, ajudando a não deixar jogos esquecidos no meio do caminho.
+        Se você tem um jogo parado há mais de 3 meses ou com menos de 5 horas jogadas, o SaveState sugere ele em <em>Começar do Zero</em> com o selo <em>Recomeçar</em>, ajudando a não deixar jogos esquecidos no meio do caminho.
       </div>
     </section>
 
@@ -207,7 +207,7 @@
       <p>Como seus dados ficam salvos localmente no seu dispositivo (sem conta e sem servidor), o <strong>Backup em HTML</strong> é o jeito mais seguro de guardar ou transferir sua lista:</p>
       <ol>
         <li>Abra o menu lateral <code>☰</code> → <strong>Exportar backup (HTML)</strong>.</li>
-        <li>O app gera um arquivo <code>ZeraFila_Backup_AAAA-MM-DD.html</code>. Você pode abri-lo no computador ou celular para ver sua tabela completa de jogos.</li>
+        <li>O app gera um arquivo <code>SaveState_Backup_AAAA-MM-DD.html</code>. Você pode abri-lo no computador ou celular para ver sua tabela completa de jogos.</li>
         <li>Para restaurar em outro aparelho (ou migrar do Scriptable para a versão Web), abra <code>☰</code> → <strong>Importar backup (HTML)</strong> e escolha se deseja <strong>Mesclar</strong> com a lista atual ou <strong>Substituir tudo</strong>.</li>
       </ol>
       <div class="callout c-green">
@@ -240,19 +240,19 @@
       <p>A gente acredita em <strong>transparência total</strong> sobre como seus dados e tokens funcionam:</p>
       <ul>
         <li><strong>O que é o NPSSO?</strong> É um cookie de sessão da Sony que dá acesso temporário de leitura à sua conta (como lista de jogos e troféus). Ele não é a sua senha, mas <strong>deve ser tratado como um dado sensível</strong>.</li>
-        <li><strong>Para onde vai o seu token?</strong> O ZeraFila <strong>não possui servidor intermediário</strong>, não envia seu NPSSO para nenhum desenvolvedor e não armazena nada em banco de dados externo. Na versão Scriptable, ele fica salvo exclusivamente no armazenamento local do seu próprio iPhone (<code>psn_config.json</code>) e conversa direto com os servidores oficiais da Sony.</li>
+        <li><strong>Para onde vai o seu token?</strong> O SaveState <strong>não possui servidor intermediário</strong>, não envia seu NPSSO para nenhum desenvolvedor e não armazena nada em banco de dados externo. Na versão Scriptable, ele fica salvo exclusivamente no armazenamento local do seu próprio iPhone (<code>psn_config.json</code>) e conversa direto com os servidores oficiais da Sony.</li>
         <li><strong>O backup nunca vaza seu token:</strong> ao exportar seu backlog em HTML para guardar na nuvem ou mandar para alguém, o arquivo <code>psn_config.json</code> é completamente ignorado.</li>
         <li><strong>O que NUNCA fazer:</strong> nunca compartilhe seu token NPSSO com terceiros, em prints, em grupos ou em sites desconhecidos.</li>
         <li><strong>Como revogar o acesso a qualquer momento:</strong> basta escolher <em>Desconectar PSN</em> no app (o arquivo local é apagado) ou, se quiser invalidar o token lá na Sony, alterar sua senha / encerrar todas as sessões ativas em <code>account.sony.com</code>.</li>
       </ul>
       <div class="callout c-red">
         <strong>Resumo honesto</strong>
-        O ZeraFila foi feito para ser simples, local e sob seu controle. Só use a integração com a PSN se você entender e concordar com o funcionamento do cookie NPSSO descrito acima — o app funciona perfeitamente mesmo sem conectar nenhuma conta externa.
+        O SaveState foi feito para ser simples, local e sob seu controle. Só use a integração com a PSN se você entender e concordar com o funcionamento do cookie NPSSO descrito acima — o app funciona perfeitamente mesmo sem conectar nenhuma conta externa.
       </div>
     </section>
 
     <footer>
-      ZeraFila — Feito para quem quer menos lista e mais jogos zerados.
+      SaveState — Feito para quem quer menos lista e mais jogos zerados.
     </footer>
   </div>
 </body>

@@ -1,4 +1,4 @@
-# ZeraFila — O seu backlog de jogos, sem estresse
+# SaveState — O seu backlog de jogos, sem estresse
 
 > **⚠️ Aviso Importante de Privacidade e Segurança**
 >
@@ -10,13 +10,13 @@
 
 ---
 
-> **Por que este app existe?** O criador do **ZeraFila** testou vários apps e sites de backlog disponíveis por aí — e nenhum deles resolveu o problema real do jeito que ele precisava. Alguns eram cheios de ruído social, outros exigiam cadastro obrigatório, cadastros lentos ou escondiam o que mais importa: **o que eu jogo agora e quanto falta para eu zerar o que já comecei?**
+> **Por que este app existe?** O criador do **SaveState** testou vários apps e sites de backlog disponíveis por aí — e nenhum deles resolveu o problema real do jeito que ele precisava. Alguns eram cheios de ruído social, outros exigiam cadastro obrigatório, cadastros lentos ou escondiam o que mais importa: **o que eu jogo agora e quanto falta para eu zerar o que já comecei?**
 >
-> O ZeraFila nasceu de uma frustração simples e virou um app direto ao ponto: dark mode confortável, sem login, sem rastreamento, com gestos rápidos no celular e uma curadoria honesta para tirar você da paralisia na frente da sua biblioteca.
+> O SaveState nasceu de uma frustração simples e virou um app direto ao ponto: dark mode confortável, sem login, sem rastreamento, com gestos rápidos no celular e uma curadoria honesta para tirar você da paralisia na frente da sua biblioteca.
 
 ---
 
-## O que torna o ZeraFila diferente
+## O que torna o SaveState diferente
 
 * **Zero conta, zero nuvem forçada:** tudo fica salvo localmente no seu aparelho (`localStorage`). Você abre e usa.
 * **Feito para decidir o que jogar:** a tela **Próxima Sugestão** separa automaticamente jogos que estão perto do fim (*Falta pouco pra zerar*) daqueles que vale mais a pena recomeçar do zero por duração (Curto, Médio e Longo).
@@ -33,19 +33,19 @@
 
 Se você quiser que o app puxe automaticamente o seu **tempo jogado e capas**, existe uma única "chatice": se autenticar na PlayStation usando o seu token **NPSSO**.
 
-Mas relaxa: o passo a passo no **`guia.html`** está bem mastigado e é rapidinho de fazer — tenta aí! E se não quiser conectar conta nenhuma, o ZeraFila continua funcionando perfeitamente com registro manual ou importação de tempos.
+Mas relaxa: o passo a passo no **`guia.html`** está bem mastigado e é rapidinho de fazer — tenta aí! E se não quiser conectar conta nenhuma, o SaveState continua funcionando perfeitamente com registro manual ou importação de tempos.
 
 ---
 
 ## Guia Completo de Uso (e integração PSN / Segurança)
 
-Quer aprender a usar todos os recursos, instalar o ZeraFila no iPhone ou Android como aplicativo, importar tempos em lote e seguir o passo a passo do token da PSN (NPSSO) com **total transparência sobre segurança**?
+Quer aprender a usar todos os recursos, instalar o SaveState no iPhone ou Android como aplicativo, importar tempos em lote e seguir o passo a passo do token da PSN (NPSSO) com **total transparência sobre segurança**?
 
 Abra o arquivo **`guia.html`** incluído neste pacote no seu navegador (ou acesse `seu-link/guia.html` depois de publicar).
 
 No guia você encontra:
 
-1. Como instalar o ZeraFila como PWA no iPhone e Android.
+1. Como instalar o SaveState como PWA no iPhone e Android.
 2. Como usar Catálogo, Seções Colapsáveis, Gestos e Próxima Sugestão.
 3. Como importar tempos estimados em lote via JSON.
 4. Como exportar e restaurar backups em HTML.
@@ -53,7 +53,7 @@ No guia você encontra:
 
 ---
 
-## Como colocar o ZeraFila online em 2 minutos
+## Como colocar o SaveState online em 2 minutos
 
 Este pacote já vem pronto para hospedagem na **Vercel** (ou outra hospedagem com suporte a funções serverless para a integração PSN):
 
@@ -73,7 +73,7 @@ README.md      # Este arquivo
 
 ## Privacidade e Transparência
 
-O ZeraFila foi projetado com o princípio de **mínimo privilégio**:
+O SaveState foi projetado com o princípio de **mínimo privilégio**:
 
 * ⚠️ **Zero coleta de dados:** não existe banco de dados, analytics invasivo, anúncios ou cadastro.
 * 📱 **100% local:** seu backlog pertence exclusivamente a você e fica salvo no cache/armazenamento (`localStorage`) do seu navegador/dispositivo.
