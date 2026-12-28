@@ -366,7 +366,7 @@
     }
     .kpi-icon { font-size: 14px; }
     .kpi-val { font-size: 20px; font-weight: 800; line-height: 1.1; }
-    .kpi-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--dim); }
+    .kpi-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--dim); text-align: center; }
 
     /* Tabs */
     .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 8px; scrollbar-width: none; }
@@ -562,6 +562,7 @@
       background: #121215; border: 1px solid var(--border);
       border-radius: 18px; padding: 20px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      max-height: 92vh; overflow-y: auto;
     }
     .modal.modal-danger { border-color: rgba(239, 68, 68, 0.38); }
     .modal h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
@@ -575,6 +576,41 @@
       border-radius: 10px; padding: 10px 12px;
       font-size: 11px; color: var(--muted); line-height: 1.4; margin-bottom: 4px;
     }
+    .ai-tip {
+      background: rgba(139, 92, 246, 0.10);
+      border: 1px solid rgba(139, 92, 246, 0.30);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: #DDD6FE;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+    .ai-tip-btn {
+      margin-top: 8px;
+      width: 100%;
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #EDE9FE;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .psn-readonly-box {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #BFDBFE;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.04em; }
     .field input, .field select, .field textarea {
@@ -584,7 +620,6 @@
       outline: none;
     }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--purple); }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
     .btn {
       flex: 1; padding: 11px 14px; border-radius: 11px; font-size: 13px; font-weight: 700;
@@ -620,7 +655,7 @@
 
     <div class="nav-label">Ferramentas</div>
     <button class="nav-item" onclick="toggleDrawer(false); openImportTimesModal()">
-      <span class="ico">⏱️</span> Importar tempos (JSON)
+      <span class="ico">⏳</span> Duração da campanha (JSON)
     </button>
     <button class="nav-item" onclick="toggleDrawer(false); openPsnModal()">
       <span class="ico">🎮</span> Sincronizar PSN
@@ -681,7 +716,7 @@
       <div class="home-eyebrow">🎮 Menos lista, mais jogos zerados</div>
       <h2>O seu backlog de jogos, sem estresse.</h2>
       <p>
-        Sem login, sem ruído social e sem rastreamento. Um app direto ao ponto em dark mode para você saber exatamente <strong>o que jogar agora</strong> e <strong>quanto falta para zerar</strong> o que já começou.
+        Sem login, sem ruído social e sem rastreamento. Um app direto ao ponto em dark mode para você saber exatamente <strong>o que jogar agora</strong> e <strong>quanto falta para zerar</strong> a campanha principal.
       </p>
       <div class="home-cta-row">
         <button class="cta-primary" onclick="switchView('catalog')">Abrir meu Catálogo →</button>
@@ -692,9 +727,23 @@
     <section class="home-privacy-card">
       <h3>🛡️ Privacidade e Segurança em primeiro lugar</h3>
       <p>
-        <strong>Nenhuma informação sua é coletada ou enviada para bancos de dados externos.</strong> Seus jogos e horas ficam salvos exclusivamente no armazenamento local do seu aparelho (<code>localStorage</code>). Se conectar a PSN, o token NPSSO é usado apenas na consulta sem estado e jamais é salvo no servidor ou incluído no backup HTML.
+        <strong>Nenhuma informação sua é coletada ou enviada para bancos de dados externos.</strong> Seus jogos e dados ficam salvos exclusivamente no armazenamento local do seu aparelho (<code>localStorage</code>). Se conectar a PSN, o token NPSSO é usado apenas na consulta sem estado e jamais é salvo no servidor ou incluído no backup HTML.
       </p>
     </section>
+
+    <div class="home-section-title">Entenda os dois tempos no ZeraFila</div>
+    <div class="home-grid">
+      <div class="feature-card">
+        <div class="feature-ico">🎮</div>
+        <h4>Horas jogadas (PSN)</h4>
+        <p><strong>100% automático.</strong> Esse número vem exclusivamente da sua conta PlayStation ao sincronizar — nunca precisa (e nem pode) ser digitado manualmente.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ico">⏳</div>
+        <h4>Duração da Campanha</h4>
+        <p><strong>Informada por você.</strong> É o tempo médio para zerar a história principal. Dica: pergunte para a sua IA favorita (Gemini, ChatGPT, etc.) e cole no app!</p>
+      </div>
+    </div>
 
     <div class="home-section-title">O que torna o ZeraFila diferente</div>
     <div class="home-grid">
@@ -706,7 +755,7 @@
       <div class="feature-card">
         <div class="feature-ico">✨</div>
         <h4>Curadoria para decidir</h4>
-        <p>A tela <strong>Sugestão</strong> separa jogos que estão perto do fim dos que vale mais a pena recomeçar por duração (Curto, Médio e Longo).</p>
+        <p>A tela <strong>Sugestão</strong> separa jogos que estão perto do fim dos que vale mais a pena recomeçar por duração da campanha (Curto, Médio e Longo).</p>
       </div>
       <div class="feature-card">
         <div class="feature-ico">👆</div>
@@ -716,7 +765,7 @@
       <div class="feature-card">
         <div class="feature-ico">😄</div>
         <h4>Humor leve no tempo extra</h4>
-        <p>Passou de 20% do tempo estimado para zerar? O card solta uma piadinha discreta lembrando que o jogo virou segunda casa.</p>
+        <p>Suas horas na PSN passaram de 20% da duração da campanha? O card solta uma piadinha discreta lembrando que o jogo virou segunda casa.</p>
       </div>
       <div class="feature-card">
         <div class="feature-ico">💾</div>
@@ -731,9 +780,9 @@
     </div>
 
     <section class="home-psn-card">
-      <h3>🎮 A única "chatice": conectar com a PlayStation</h3>
+      <h3>🎮 Conectando com a PlayStation</h3>
       <p>
-        Quer puxar automaticamente seu tempo jogado e capas da PSN? Você só precisa informar seu token temporário <strong>NPSSO</strong>. Mas relaxa: o passo a passo está mastigado — e se não quiser conectar nada, o ZeraFila funciona perfeitamente com cadastro manual.
+        Quer puxar automaticamente suas <strong>horas jogadas</strong> e capas da PSN? Você só precisa informar seu token temporário <strong>NPSSO</strong>. O passo a passo está mastigado — e se não quiser conectar nada, o ZeraFila continua funcionando normalmente com cadastro manual e duração da campanha.
       </p>
       <a class="home-link-btn" href="./guia.html">📖 Ler o Guia Completo e Segurança</a>
     </section>
@@ -766,9 +815,9 @@
           <div class="kpi-lbl">Faltam</div>
         </div>
         <div class="kpi">
-          <div class="kpi-icon">⏱</div>
+          <div class="kpi-icon">🎮</div>
           <div class="kpi-val" id="totalHours" style="color: #F59E0B;">0h</div>
-          <div class="kpi-lbl">Jogadas</div>
+          <div class="kpi-lbl">Jogadas (PSN)</div>
         </div>
       </div>
     </div>
@@ -788,7 +837,7 @@
     <div class="suggest-banner">
       <div class="eyebrow">Curadoria Inteligente</div>
       <h2>O que jogar agora?</h2>
-      <p>Jogos com menos de 5h jogadas ou parados há mais de 3 meses entram em "Começar do Zero".</p>
+      <p>Compara suas <strong>horas jogadas (PSN)</strong> com a <strong>duração da campanha</strong>. Jogos com menos de 5h na PSN ou parados há mais de 3 meses entram em "Começar do Zero".</p>
     </div>
     <div id="suggestionsContent"></div>
   </main>
@@ -797,8 +846,14 @@
   <div class="modal-backdrop" id="gameModalBackdrop" onclick="if(event.target===this) closeGameModal()">
     <div class="modal">
       <h3 id="gameModalTitle">Adicionar Jogo</h3>
-      <p class="modal-sub">Preencha os dados do jogo. Horas e capa são opcionais.</p>
+      <p class="modal-sub">As <strong>horas jogadas</strong> vêm exclusivamente da sincronização PSN. Aqui você edita apenas os dados manuais.</p>
       <input type="hidden" id="editGameId">
+
+      <div class="psn-readonly-box" id="psnReadonlyBox" style="display:none;">
+        <span>🎮 Horas jogadas (PSN): <strong id="psnReadonlyVal">0h</strong></span>
+        <span style="font-size:10px; opacity:0.8;">Automático</span>
+      </div>
+
       <div class="field">
         <label>Nome do jogo</label>
         <input type="text" id="gameTitleInput" placeholder="Ex: Hollow Knight">
@@ -811,14 +866,12 @@
           <option value="Finalizado">Finalizado</option>
         </select>
       </div>
-      <div class="field-row">
-        <div class="field">
-          <label>Horas jogadas</label>
-          <input type="number" step="0.1" min="0" id="gamePlayedInput" placeholder="Ex: 8.5">
-        </div>
-        <div class="field">
-          <label>Estimativa (zerar)</label>
-          <input type="number" step="0.1" min="0" id="gameHltbInput" placeholder="Ex: 20">
+      <div class="field">
+        <label>Duração da Campanha (horas)</label>
+        <input type="number" step="0.1" min="0" id="gameHltbInput" placeholder="Ex: 20 (história principal)">
+        <div class="ai-tip">
+          🤖 Não sabe quanto tempo leva? Pergunte para a sua IA (Gemini, ChatGPT, etc.) a duração da campanha principal e digite acima.
+          <button type="button" class="ai-tip-btn" onclick="copySingleAiPrompt()">📋 Copiar pergunta para a IA</button>
         </div>
       </div>
       <div class="field">
@@ -833,12 +886,17 @@
     </div>
   </div>
 
-  <!-- Modal Importar Tempos JSON -->
+  <!-- Modal Importar Duração da Campanha em lote (JSON) -->
   <div class="modal-backdrop" id="timesModalBackdrop" onclick="if(event.target===this) closeTimesModal()">
     <div class="modal">
-      <h3>Importar tempos (JSON)</h3>
-      <p class="modal-sub">Cole no formato {"Nome do Jogo": 14.5, "Outro": 30}</p>
+      <h3>Duração da campanha (JSON)</h3>
+      <p class="modal-sub">Atualize em lote a <strong>duração da campanha principal</strong> dos seus jogos. Isso não altera as horas jogadas da PSN.</p>
+      <div class="ai-tip" style="margin-top:0; margin-bottom:12px;">
+        🤖 <strong>Dica rápida:</strong> copie o prompt pronto abaixo, cole na sua IA favorita e ela vai devolver o JSON certinho para você colar aqui.
+        <button type="button" class="ai-tip-btn" onclick="copyBatchAiPrompt()">📋 Copiar prompt com minha lista</button>
+      </div>
       <div class="field">
+        <label>JSON no formato {"Nome do Jogo": horas}</label>
         <textarea id="timesJsonInput" rows="5" placeholder='{"Hades": 22, "Celeste": 8.5}'></textarea>
       </div>
       <div class="modal-actions">
@@ -852,7 +910,7 @@
   <div class="modal-backdrop" id="psnModalBackdrop" onclick="if(event.target===this) closePsnModal()">
     <div class="modal">
       <h3>Sincronizar PSN</h3>
-      <p class="modal-sub">Cole seu token NPSSO (64 caracteres). Ele nao e salvo em nenhum servidor e nunca vai para o backup HTML.</p>
+      <p class="modal-sub">É daqui que vêm exclusivamente suas <strong>horas jogadas</strong> e capas. Cole seu token NPSSO (64 caracteres) — ele não é salvo em nenhum servidor e nunca vai para o backup HTML.</p>
       <div class="field">
         <label>Token NPSSO</label>
         <input type="password" id="psnNpssoInput" placeholder="Cole o codigo aqui...">
@@ -878,7 +936,7 @@
       <p class="modal-sub">Tem certeza? Esta ação é <strong>irreversível</strong> e vai reiniciar o ZeraFila completamente do zero, como se fosse o seu primeiro acesso.</p>
       <ul class="danger-list">
         <li>Todos os jogos cadastrados (Em progresso, Backlog e Concluídos) serão apagados.</li>
-        <li>Horas jogadas, estimativas, ordem da fila e datas de conclusão serão perdidas.</li>
+        <li>Horas jogadas (PSN), duração da campanha, ordem da fila e datas de conclusão serão perdidas.</li>
         <li>Seu token NPSSO salvo localmente neste aparelho também será removido.</li>
         <li>Caches offline do app neste navegador serão limpos antes de recarregar.</li>
       </ul>
@@ -956,7 +1014,7 @@
       const key = String(g.id || g.title || "");
       for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
       const pctOver = Math.round(((g.psn.hours / g.hltbHours) - 1) * 100);
-      return "+" + pctOver + "% do tempo: " + OVERTIME_JOKES[hash % OVERTIME_JOKES.length];
+      return "+" + pctOver + "% da campanha: " + OVERTIME_JOKES[hash % OVERTIME_JOKES.length];
     }
 
     function showToast(msg) {
@@ -966,6 +1024,44 @@
       t.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    async function copyTextSafe(text, okMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(okMsg);
+          return;
+        }
+      } catch (e) {}
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg);
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copySingleAiPrompt() {
+      const name = document.getElementById('gameTitleInput').value.trim() || '[nome do jogo]';
+      const prompt = 'Qual é a duração média da campanha principal (em horas) do jogo "' + name + '"? Responda apenas com o número aproximado de horas.';
+      copyTextSafe(prompt, 'Pergunta copiada! Cole na sua IA.');
+    }
+
+    function copyBatchAiPrompt() {
+      const missing = games.filter(g => !g.hltbHours).map(g => g.title);
+      const list = missing.length > 0 ? missing : games.map(g => g.title);
+      const prompt = list.length > 0
+        ? 'Pesquise a duração média da campanha principal (em horas, apenas números) para os jogos abaixo e responda SOMENTE com um JSON válido no formato {"Nome do Jogo": horas}:\n\n' + list.map(t => '- ' + t).join('\n')
+        : 'Pesquise a duração média da campanha principal (em horas, apenas números) para a seguinte lista de jogos e responda SOMENTE com um JSON válido no formato {"Nome do Jogo": horas}:\n\n- [Jogo 1]\n- [Jogo 2]';
+      copyTextSafe(prompt, 'Prompt copiado! Cole na sua IA.');
     }
 
     function toggleDrawer(open) {
@@ -1094,17 +1190,25 @@
       renderSuggestions();
     }
 
-    // Modal Adicionar / Editar
+    // Modal Adicionar / Editar (sem edição manual de Horas jogadas PSN)
     function openGameModal(id = null) {
       const g = id ? games.find(x => x.id === id) : null;
       document.getElementById('editGameId').value = g ? g.id : '';
       document.getElementById('gameModalTitle').innerText = g ? 'Editar Jogo' : 'Adicionar Jogo';
       document.getElementById('gameTitleInput').value = g ? g.title : '';
       document.getElementById('gameStatusInput').value = g ? g.status : 'Não iniciado';
-      document.getElementById('gamePlayedInput').value = (g && g.psn && g.psn.hours != null) ? g.psn.hours : '';
       document.getElementById('gameHltbInput').value = (g && g.hltbHours != null) ? g.hltbHours : '';
       document.getElementById('gameCoverInput').value = (g && g.cover) ? g.cover : '';
       document.getElementById('deleteGameBtn').style.display = g ? 'inline-block' : 'none';
+
+      const psnBox = document.getElementById('psnReadonlyBox');
+      if (g && g.psn && g.psn.hours != null) {
+        document.getElementById('psnReadonlyVal').innerText = g.psn.hours + 'h';
+        psnBox.style.display = 'flex';
+      } else {
+        psnBox.style.display = 'none';
+      }
+
       document.getElementById('gameModalBackdrop').classList.add('open');
     }
 
@@ -1120,11 +1224,9 @@
         return;
       }
       const status = document.getElementById('gameStatusInput').value;
-      const playedRaw = document.getElementById('gamePlayedInput').value;
       const hltbRaw = document.getElementById('gameHltbInput').value;
       const cover = document.getElementById('gameCoverInput').value.trim() || null;
 
-      const playedHours = playedRaw !== '' ? Math.round(parseFloat(playedRaw) * 10) / 10 : null;
       const hltbHours = hltbRaw !== '' ? Math.round(parseFloat(hltbRaw) * 10) / 10 : null;
 
       if (id) {
@@ -1137,9 +1239,7 @@
           if (!g.checked) g.checkedAt = null;
           g.hltbHours = (!isNaN(hltbHours) && hltbHours > 0) ? hltbHours : null;
           g.cover = cover;
-          g.psn = g.psn || {};
-          g.psn.hours = (!isNaN(playedHours) && playedHours >= 0) ? playedHours : null;
-          g.psn.lastPlayed = new Date().toISOString();
+          // Horas jogadas (g.psn) permanecem intactas — exclusivamente via sincronização PSN
         }
         showToast('Jogo atualizado.');
       } else {
@@ -1153,7 +1253,7 @@
           hltbHours: (!isNaN(hltbHours) && hltbHours > 0) ? hltbHours : null,
           cover,
           order: games.length,
-          psn: playedHours !== null ? { hours: playedHours, lastPlayed: new Date().toISOString() } : null
+          psn: null
         });
         showToast('Jogo adicionado ao ZeraFila.');
       }
@@ -1204,7 +1304,7 @@
       window.location.reload();
     }
 
-    // Importar tempos em lote
+    // Importar duração da campanha em lote
     function openImportTimesModal() {
       document.getElementById('timesJsonInput').value = '';
       document.getElementById('timesModalBackdrop').classList.add('open');
@@ -1234,7 +1334,7 @@
       }
       saveState();
       closeTimesModal();
-      showToast(updated + ' jogo(s) atualizado(s).');
+      showToast(updated + ' campanha(s) atualizada(s).');
       applyViewState();
     }
 
@@ -1258,8 +1358,8 @@
 
       const html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Backup ZeraFila</title>' +
         '<style>body{margin:0;padding:28px 16px;background:#09090B;color:#FAFAFA;font-family:-apple-system,sans-serif}.wrap{max-width:780px;margin:0 auto}table{width:100%;border-collapse:collapse;background:#121215;border-radius:12px;overflow:hidden;margin-top:16px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px}th{background:#18181B;color:#A1A1AA;font-size:11px;text-transform:uppercase}</style>' +
-        '</head><body><div class="wrap"><h1>ZeraFila — Backup</h1><p style="color:#A1A1AA">' + games.length + ' jogos • ' + doneCount + ' zerados • ' + totalHours + 'h jogadas</p>' +
-        '<table><thead><tr><th>Jogo</th><th>Status</th><th>Jogadas</th><th>Estimativa</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '</head><body><div class="wrap"><h1>ZeraFila — Backup</h1><p style="color:#A1A1AA">' + games.length + ' jogos • ' + doneCount + ' zerados • ' + totalHours + 'h jogadas (PSN)</p>' +
+        '<table><thead><tr><th>Jogo</th><th>Status</th><th>Jogadas (PSN)</th><th>Campanha</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '<script id="backlog-backup-data" type="application/json">' + safeJson + '<\/script></body></html>';
 
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -1324,9 +1424,9 @@
       const dateHtml = (g.checked && g.checkedAt) ? '<span class="date">' + formatDate(g.checkedAt) + '</span>' : '';
 
       const chips = [];
-      if (g.psn && g.psn.hours != null) chips.push('<span class="psn-chip">⏱ ' + g.psn.hours + 'h</span>');
-      if (g.hltbHours != null) chips.push('<span class="hltb-chip" onclick="event.stopPropagation(); openGameModal(\'' + g.id + '\')">⏳ ~' + g.hltbHours + 'h</span>');
-      else chips.push('<span class="add-hours-chip" onclick="event.stopPropagation(); openGameModal(\'' + g.id + '\')">+ Horas</span>');
+      if (g.psn && g.psn.hours != null) chips.push('<span class="psn-chip">🎮 ' + g.psn.hours + 'h PSN</span>');
+      if (g.hltbHours != null) chips.push('<span class="hltb-chip" onclick="event.stopPropagation(); openGameModal(\'' + g.id + '\')">⏳ Campanha ~' + g.hltbHours + 'h</span>');
+      else chips.push('<span class="add-hours-chip" onclick="event.stopPropagation(); openGameModal(\'' + g.id + '\')">+ Campanha</span>');
 
       const joke = getOvertimeJoke(g);
       const jokeHtml = joke ? '<div class="overtime-joke">' + escapeHtml(joke) + '</div>' : '';
@@ -1539,23 +1639,23 @@
         const played = g.psn.hours; const total = g.hltbHours;
         const remaining = Math.max(0, Math.round((total - played) * 10) / 10);
         const pct = Math.min(100, Math.round((played / total) * 100));
-        return { game: g, remaining, pct, metaText: played + 'h de ~' + total + 'h', pillText: remaining === 0 ? 'Na reta final!' : 'Faltam ~' + remaining + 'h' };
+        return { game: g, remaining, pct, metaText: played + 'h PSN de ~' + total + 'h campanha', pillText: remaining === 0 ? 'Na reta final!' : 'Faltam ~' + remaining + 'h' };
       }).sort((a, b) => a.remaining - b.remaining);
 
       const buildStartItem = (g, defaultPill) => {
         const stale = g.psn && g.psn.lastPlayed && isOlderThan3Months(g.psn.lastPlayed);
         const lowHrs = g.psn && g.psn.hours > 0 && g.psn.hours < 5;
-        let metaText = 'Estimativa ~' + g.hltbHours + 'h';
+        let metaText = 'Campanha ~' + g.hltbHours + 'h';
         if (stale) metaText += ' • parado 3m+';
-        else if (lowHrs) metaText += ' • ' + g.psn.hours + 'h jogadas';
+        else if (lowHrs) metaText += ' • ' + g.psn.hours + 'h na PSN';
         return { game: g, metaText, pillText: stale ? 'Recomeçar' : defaultPill };
       };
 
       const unstarted = pending.filter(g => shouldRestart(g));
-      container.appendChild(renderVibeSection('Falta pouco pra zerar', 'em andamento', almostList, 'vibe-almost', 'Nenhum jogo com 5h+ jogadas ainda.', true));
-      container.appendChild(renderVibeSection('Começar do Zero — Curto', 'até 15h', unstarted.filter(g => g.hltbHours <= 15).sort((a, b) => a.hltbHours - b.hltbHours).map(g => buildStartItem(g, 'Tiro curto')), 'vibe-short', 'Nenhum jogo curto encontrado.', false));
-      container.appendChild(renderVibeSection('Começar do Zero — Médio', '15h a 30h', unstarted.filter(g => g.hltbHours > 15 && g.hltbHours <= 30).sort((a, b) => a.hltbHours - b.hltbHours).map(g => buildStartItem(g, 'Equilibrado')), 'vibe-med', 'Nenhum jogo médio encontrado.', false));
-      container.appendChild(renderVibeSection('Começar do Zero — Longo', '30h+', unstarted.filter(g => g.hltbHours > 30).sort((a, b) => b.hltbHours - a.hltbHours).map(g => buildStartItem(g, 'Épico')), 'vibe-long', 'Nenhum jogo longo encontrado.', false));
+      container.appendChild(renderVibeSection('Falta pouco pra zerar', 'em andamento', almostList, 'vibe-almost', 'Nenhum jogo com 5h+ jogadas na PSN ainda.', true));
+      container.appendChild(renderVibeSection('Começar do Zero — Curto', 'campanha até 15h', unstarted.filter(g => g.hltbHours <= 15).sort((a, b) => a.hltbHours - b.hltbHours).map(g => buildStartItem(g, 'Tiro curto')), 'vibe-short', 'Nenhum jogo curto encontrado.', false));
+      container.appendChild(renderVibeSection('Começar do Zero — Médio', 'campanha 15h a 30h', unstarted.filter(g => g.hltbHours > 15 && g.hltbHours <= 30).sort((a, b) => a.hltbHours - b.hltbHours).map(g => buildStartItem(g, 'Equilibrado')), 'vibe-med', 'Nenhum jogo médio encontrado.', false));
+      container.appendChild(renderVibeSection('Começar do Zero — Longo', 'campanha 30h+', unstarted.filter(g => g.hltbHours > 30).sort((a, b) => b.hltbHours - a.hltbHours).map(g => buildStartItem(g, 'Épico')), 'vibe-long', 'Nenhum jogo longo encontrado.', false));
     }
 
     if ('serviceWorker' in navigator) {
