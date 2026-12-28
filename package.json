@@ -1,0 +1,9 @@
+{
+  "name": "zerafila",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "howlongtobeat": "^1.8.0"
+  }
+}

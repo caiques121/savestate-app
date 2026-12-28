@@ -741,7 +741,7 @@
       <div class="feature-card">
         <div class="feature-ico">⏳</div>
         <h4>Duração da Campanha</h4>
-        <p><strong>Informada por você.</strong> É o tempo médio para zerar a história principal. Dica: pergunte para a sua IA favorita (Gemini, ChatGPT, etc.) e cole no app!</p>
+        <p><strong>Informada por você ou automática.</strong> É o tempo médio para zerar a história principal. Clique em <em>+ Campanha</em> no card ou em <em>Buscar automático</em> no editor.</p>
       </div>
     </div>
 
@@ -870,8 +870,11 @@
         <label>Duração da Campanha (horas)</label>
         <input type="number" step="0.1" min="0" id="gameHltbInput" placeholder="Ex: 20 (história principal)">
         <div class="ai-tip">
-          🤖 Não sabe quanto tempo leva? Pergunte para a sua IA (Gemini, ChatGPT, etc.) a duração da campanha principal e digite acima.
-          <button type="button" class="ai-tip-btn" onclick="copySingleAiPrompt()">📋 Copiar pergunta para a IA</button>
+          🤖 Quer preencher automático? Clique abaixo para consultar o HowLongToBeat (ou pergunte para a sua IA).
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <button type="button" class="ai-tip-btn" id="autoHltbBtn" style="margin-top:0; background:rgba(16,185,129,0.20); border-color:rgba(16,185,129,0.45); color:#D1FAE5;" onclick="fetchHltbForModal()">⚡ Buscar automático</button>
+            <button type="button" class="ai-tip-btn" style="margin-top:0;" onclick="copySingleAiPrompt()">📋 Copiar p/ IA</button>
+          </div>
         </div>
       </div>
       <div class="field">
@@ -1062,6 +1065,54 @@
         ? 'Pesquise a duração média da campanha principal (em horas, apenas números) para os jogos abaixo e responda SOMENTE com um JSON válido no formato {"Nome do Jogo": horas}:\n\n' + list.map(t => '- ' + t).join('\n')
         : 'Pesquise a duração média da campanha principal (em horas, apenas números) para a seguinte lista de jogos e responda SOMENTE com um JSON válido no formato {"Nome do Jogo": horas}:\n\n- [Jogo 1]\n- [Jogo 2]';
       copyTextSafe(prompt, 'Prompt copiado! Cole na sua IA.');
+    }
+
+    async function fetchHltbHours(title) {
+      const resp = await fetch('/api/hltb?title=' + encodeURIComponent(title));
+      const data = await resp.json();
+      if (!resp.ok || data.hours == null) {
+        throw new Error(data.error || 'Não encontrado.');
+      }
+      return data.hours;
+    }
+
+    async function fetchHltbForModal() {
+      const name = document.getElementById('gameTitleInput').value.trim();
+      if (!name) {
+        showToast('Digite o nome do jogo primeiro.');
+        return;
+      }
+      const btn = document.getElementById('autoHltbBtn');
+      const oldText = btn.innerText;
+      btn.disabled = true;
+      btn.innerText = 'Buscando...';
+      try {
+        const hours = await fetchHltbHours(name);
+        document.getElementById('gameHltbInput').value = hours;
+        showToast('Campanha encontrada: ~' + hours + 'h');
+      } catch (e) {
+        showToast(e.message || 'Falha ao buscar no HLTB.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = oldText;
+      }
+    }
+
+    async function quickFetchHltb(id, el) {
+      const g = games.find(x => x.id === id);
+      if (!g) return;
+      if (el) el.innerText = 'Buscando...';
+      try {
+        const hours = await fetchHltbHours(g.title);
+        g.hltbHours = hours;
+        saveState();
+        renderCatalog();
+        showToast('"' + g.title + '": campanha ~' + hours + 'h');
+      } catch (e) {
+        if (el) el.innerText = '+ Campanha';
+        showToast('Não achou automático. Abrindo edição...');
+        openGameModal(id);
+      }
     }
 
     function toggleDrawer(open) {
@@ -1426,7 +1477,7 @@
       const chips = [];
       if (g.psn && g.psn.hours != null) chips.push('<span class="psn-chip">🎮 ' + g.psn.hours + 'h PSN</span>');
       if (g.hltbHours != null) chips.push('<span class="hltb-chip" onclick="event.stopPropagation(); openGameModal(\'' + g.id + '\')">⏳ Campanha ~' + g.hltbHours + 'h</span>');
-      else chips.push('<span class="add-hours-chip" onclick="event.stopPropagation(); openGameModal(\'' + g.id + '\')">+ Campanha</span>');
+      else chips.push('<span class="add-hours-chip" onclick="event.stopPropagation(); quickFetchHltb(\'' + g.id + '\', this)">+ Campanha</span>');
 
       const joke = getOvertimeJoke(g);
       const jokeHtml = joke ? '<div class="overtime-joke">' + escapeHtml(joke) + '</div>' : '';
@@ -1813,3 +1864,4 @@
   </script>
 </body>
 </html>
+```[cite: 17]
