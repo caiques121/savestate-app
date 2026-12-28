@@ -1,5 +1,15 @@
 # ZeraFila — O seu backlog de jogos, sem estresse
 
+> **⚠️ Aviso Importante de Privacidade e Segurança**
+>
+> **Nenhuma informação sua é coletada, rastreada ou enviada para bancos de dados externos.**
+>
+> * **Seus jogos e horas** ficam salvos **exclusivamente no cache/armazenamento local do seu próprio dispositivo** (`localStorage`).
+> * Se você optar por conectar a **PSN**, o seu token **NPSSO** é enviado apenas no momento da consulta para a função sem estado (`/api/psn`) buscar seus jogos na Sony e **nunca é salvo, registrado ou compartilhado** no servidor.
+> * Os **backups em HTML** exportados pelo app **jamais incluem tokens ou credenciais**.
+
+---
+
 > **Por que este app existe?** O criador do **ZeraFila** testou vários apps e sites de backlog disponíveis por aí — e nenhum deles resolveu o problema real do jeito que ele precisava. Alguns eram cheios de ruído social, outros exigiam cadastro obrigatório, cadastros lentos ou escondiam o que mais importa: **o que eu jogo agora e quanto falta para eu zerar o que já comecei?**
 >
 > O ZeraFila nasceu de uma frustração simples e virou um app direto ao ponto: dark mode confortável, sem login, sem rastreamento, com gestos rápidos no celular e uma curadoria honesta para tirar você da paralisia na frente da sua biblioteca.
@@ -21,7 +31,7 @@
 
 ## A única "chatice": conectar com a PlayStation
 
-Se você quiser que o app puxe automaticamente o seu **tempo jogado e troféus** (na versão com integração PSN / Scriptable), existe uma única "chatisse": se autenticar na PlayStation usando o seu token **NPSSO**.
+Se você quiser que o app puxe automaticamente o seu **tempo jogado e capas**, existe uma única "chatice": se autenticar na PlayStation usando o seu token **NPSSO**.
 
 Mas relaxa: o passo a passo no **`guia.html`** está bem mastigado e é rapidinho de fazer — tenta aí! E se não quiser conectar conta nenhuma, o ZeraFila continua funcionando perfeitamente com registro manual ou importação de tempos.
 
@@ -45,7 +55,7 @@ No guia você encontra:
 
 ## Como colocar o ZeraFila online em 2 minutos
 
-Este pacote já vem pronto para hospedagem estática gratuita (sem precisar de servidor ou banco de dados):
+Este pacote já vem pronto para hospedagem na **Vercel** (ou outra hospedagem com suporte a funções serverless para a integração PSN):
 
 ```
 index.html     # App principal (PWA)
@@ -53,11 +63,11 @@ manifest.json  # Configuração de instalação (nome, cores, ícone)
 sw.js          # Service Worker para cache offline
 icon.svg       # Ícone vetorial dark
 guia.html      # Manual completo de uso e segurança
+api/psn.js     # Serverless Function sem estado para consulta na PSN
 README.md      # Este arquivo
 ```
 
-* **Netlify Drop:** arraste a pasta descompactada para `app.netlify.com/drop` e pronto — você recebe um link HTTPS imediato.
-* **GitHub Pages / Vercel / Cloudflare Pages:** suba os arquivos na raiz de um repositório e ative o deploy estático.
+* **Vercel:** conecte o repositório do GitHub e clique em **Deploy**. O app estático e a rota `/api/psn` entram no ar automaticamente.
 
 ---
 
@@ -65,7 +75,6 @@ README.md      # Este arquivo
 
 O ZeraFila foi projetado com o princípio de **mínimo privilégio**:
 
-* Não há servidor próprio coletando seus dados.
-* Não há analytics invasivo nem anúncios.
-* Seu backlog pertence exclusivamente a você e fica no seu navegador/dispositivo.
-* Se você optar por conectar recursos externos que utilizam token de sessão (como o NPSSO da PSN na versão Scriptable), o token fica armazenado apenas localmente e **jamais** é exportado nos backups em HTML.
+* ⚠️ **Zero coleta de dados:** não existe banco de dados, analytics invasivo, anúncios ou cadastro.
+* 📱 **100% local:** seu backlog pertence exclusivamente a você e fica salvo no cache/armazenamento (`localStorage`) do seu navegador/dispositivo.
+* 🔐 **Sincronização PSN sem estado:** o token **NPSSO** trafega apenas via HTTPS na hora da consulta para contornar o bloqueio de CORS do navegador, não é armazenado em servidor nenhum e **jamais** é incluído nos backups em HTML.
