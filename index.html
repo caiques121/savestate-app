@@ -8,9 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ZeraFila">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=2">
-  <link rel="apple-touch-icon" href="./icon.svg?v=2">
-
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <title>ZeraFila</title>
   <style>
     :root {
@@ -408,6 +407,9 @@
     <button class="nav-item" onclick="toggleDrawer(false); openPsnModal()">
       <span class="ico">🎮</span> Sincronizar PSN
     </button>
+    <button class="nav-item" onclick="toggleDrawer(false); forceUpdateCovers()">
+      <span class="ico">🖼️</span> Atualizar capas
+    </button>
 
     <div class="nav-label">Backup Seguro</div>
     <button class="nav-item" onclick="toggleDrawer(false); exportBackupHtml()">
@@ -590,6 +592,7 @@
   <script>
     const STORAGE_KEY = 'zerafila_games_v1';
     const COLLAPSED_KEY = 'zerafila_collapsed_v1';
+    const PSN_KEY = 'zerafila_psn_npsso';
 
     let games = [];
     let currentFilter = 'all';
@@ -657,7 +660,7 @@
       t.innerText = msg;
       t.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
     function toggleDrawer(open) {
@@ -1237,8 +1240,6 @@
     }
 
     // Sincronizacao PSN via Serverless Function (/api/psn)
-    const PSN_KEY = 'zerafila_psn_npsso';
-
     function openPsnModal() {
       let saved = '';
       try { saved = localStorage.getItem(PSN_KEY) || ''; } catch (e) {}
@@ -1317,6 +1318,68 @@
       } finally {
         btn.innerText = oldText;
         btn.disabled = false;
+      }
+    }
+
+    // Forcar atualizacao apenas das capas via PSN
+    async function forceUpdateCovers() {
+      let npsso = '';
+      try { npsso = (localStorage.getItem(PSN_KEY) || '').trim(); } catch (e) {}
+
+      if (!npsso) {
+        showToast('Cole seu token NPSSO para buscar as capas.');
+        openPsnModal();
+        return;
+      }
+
+      if (games.length === 0) {
+        showToast('Nenhum jogo na lista para atualizar.');
+        return;
+      }
+
+      showToast('Atualizando capas via PSN...');
+
+      try {
+        const resp = await fetch('/api/psn', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ npsso })
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          showToast(data.error || 'Erro ao buscar capas na PSN.');
+          return;
+        }
+
+        const psnGames = Array.isArray(data.games) ? data.games : [];
+        const coverMap = new Map();
+        for (const pg of psnGames) {
+          if (pg.cover) coverMap.set(normalizeTitle(pg.title), pg.cover);
+        }
+
+        let updatedCovers = 0;
+        for (const g of games) {
+          const key = normalizeTitle(g.title);
+          let foundCover = coverMap.get(key) || null;
+          if (!foundCover) {
+            for (const [pKey, pCover] of coverMap.entries()) {
+              if (key.includes(pKey) || pKey.includes(key)) {
+                foundCover = pCover;
+                break;
+              }
+            }
+          }
+          if (foundCover) {
+            g.cover = foundCover;
+            updatedCovers++;
+          }
+        }
+
+        saveState();
+        applyViewState();
+        showToast(updatedCovers + ' capa(s) atualizada(s)!');
+      } catch (e) {
+        showToast('Falha de rede ao atualizar capas.');
       }
     }
 
