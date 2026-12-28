@@ -391,6 +391,9 @@
     <button class="nav-item" onclick="toggleDrawer(false); openImportTimesModal()">
       <span class="ico">⏱️</span> Importar tempos (JSON)
     </button>
+    <button class="nav-item" onclick="toggleDrawer(false); openPsnModal()">
+      <span class="ico">🎮</span> Sincronizar PSN
+    </button>
 
     <div class="nav-label">Backup Seguro</div>
     <button class="nav-item" onclick="toggleDrawer(false); exportBackupHtml()">
@@ -515,6 +518,29 @@
       <div class="modal-actions">
         <button class="btn" onclick="closeTimesModal()">Cancelar</button>
         <button class="btn btn-primary" onclick="applyTimesJson()">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Sincronizar PSN -->
+  <div class="modal-backdrop" id="psnModalBackdrop" onclick="if(event.target===this) closePsnModal()">
+    <div class="modal">
+      <h3>Sincronizar PSN</h3>
+      <p class="modal-sub">Cole seu token NPSSO (64 caracteres). Ele nao e salvo em nenhum servidor e nunca vai para o backup HTML.</p>
+      <div class="field">
+        <label>Token NPSSO</label>
+        <input type="password" id="psnNpssoInput" placeholder="Cole o codigo aqui...">
+      </div>
+      <div class="field" style="display:flex; align-items:center; gap:8px; margin-top:-4px;">
+        <input type="checkbox" id="psnRememberCheck" style="width:auto;" checked>
+        <label for="psnRememberCheck" style="margin:0; text-transform:none; font-weight:500;">Lembrar apenas neste aparelho (localStorage)</label>
+      </div>
+      <p style="font-size:11px; color:#71717A; margin:6px 0 0; line-height:1.4;">
+        Nao sabe pegar o token? <a href="./guia.html#psn" style="color:#C4B5FD;">Veja o passo a passo no guia</a>.
+      </p>
+      <div class="modal-actions">
+        <button class="btn" onclick="closePsnModal()">Cancelar</button>
+        <button class="btn btn-primary" id="psnSyncBtn" onclick="syncPsnNow()">Sincronizar</button>
       </div>
     </div>
   </div>
@@ -1139,6 +1165,90 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
+    }
+
+    // Sincronizacao PSN via Serverless Function (/api/psn)
+    const PSN_KEY = 'zerafila_psn_npsso';
+
+    function openPsnModal() {
+      let saved = '';
+      try { saved = localStorage.getItem(PSN_KEY) || ''; } catch (e) {}
+      document.getElementById('psnNpssoInput').value = saved;
+      document.getElementById('psnModalBackdrop').classList.add('open');
+    }
+
+    function closePsnModal() {
+      document.getElementById('psnModalBackdrop').classList.remove('open');
+    }
+
+    async function syncPsnNow() {
+      const npsso = document.getElementById('psnNpssoInput').value.trim();
+      const remember = document.getElementById('psnRememberCheck').checked;
+      if (!npsso) { showToast('Cole seu token NPSSO.'); return; }
+
+      try {
+        if (remember) localStorage.setItem(PSN_KEY, npsso);
+        else localStorage.removeItem(PSN_KEY);
+      } catch (e) {}
+
+      const btn = document.getElementById('psnSyncBtn');
+      const oldText = btn.innerText;
+      btn.innerText = 'Buscando...';
+      btn.disabled = true;
+
+      try {
+        const resp = await fetch('/api/psn', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ npsso })
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          showToast(data.error || 'Erro ao sincronizar PSN.');
+          return;
+        }
+
+        const psnGames = Array.isArray(data.games) ? data.games : [];
+        let updated = 0;
+        let added = 0;
+
+        for (const pg of psnGames) {
+          const key = normalizeTitle(pg.title);
+          let match = games.find(g => normalizeTitle(g.title) === key);
+          if (match) {
+            match.psn = {
+              hours: pg.hours != null ? pg.hours : (match.psn ? match.psn.hours : null),
+              lastPlayed: pg.lastPlayed || (match.psn ? match.psn.lastPlayed : null)
+            };
+            if (!match.cover && pg.cover) match.cover = pg.cover;
+            updated++;
+          } else {
+            games.push({
+              id: (Date.now() + Math.random()).toString(),
+              title: pg.title,
+              status: pg.hours && pg.hours > 0 ? 'Em progresso' : 'Não iniciado',
+              prevStatus: 'Não iniciado',
+              checked: false,
+              checkedAt: null,
+              hltbHours: null,
+              cover: pg.cover || null,
+              order: games.length,
+              psn: { hours: pg.hours, lastPlayed: pg.lastPlayed }
+            });
+            added++;
+          }
+        }
+
+        saveState();
+        closePsnModal();
+        showToast('PSN sincronizada: ' + added + ' novo(s), ' + updated + ' atualizado(s).');
+        applyViewState();
+      } catch (e) {
+        showToast('Falha de rede ao chamar /api/psn.');
+      } finally {
+        btn.innerText = oldText;
+        btn.disabled = false;
+      }
     }
 
     loadState();
