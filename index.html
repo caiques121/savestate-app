@@ -998,7 +998,7 @@
       toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
     }
 
-    // Captura de tempo para zerar (via endpoint interno /api/hltb)
+    // Captura individual de tempo para zerar (via endpoint interno /api/hltb)
     async function fetchCampaignHours(title) {
       const resp = await fetch('/api/hltb?title=' + encodeURIComponent(title));
       const data = await resp.json();
@@ -1025,6 +1025,7 @@
       }
     }
 
+    // Captura em lote: envia todos os jogos pendentes em um único prompt
     async function updateAllCampaignTimes() {
       if (isUpdatingTimes) {
         showToast('Já estou atualizando os tempos...');
@@ -1038,26 +1039,57 @@
 
       isUpdatingTimes = true;
       showToast('Atualizando tempo para zerar (' + targets.length + ' jogo(s))...');
-      let updated = 0;
 
-      for (const g of targets) {
-        try {
-          const hours = await fetchCampaignHours(g.title);
-          g.hltbHours = hours;
-          updated++;
-        } catch (e) {
-          // segue para o próximo
+      try {
+        const resp = await fetch('/api/hltb', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ titles: targets.map(g => g.title) })
+        });
+        const data = await resp.json();
+
+        if (!resp.ok || !data || typeof data.results !== 'object') {
+          showToast(data?.error || 'Não foi possível atualizar os tempos agora.');
+          return;
         }
-      }
 
-      saveState();
-      applyViewState();
-      isUpdatingTimes = false;
+        const timeMap = new Map();
+        for (const [title, hours] of Object.entries(data.results)) {
+          const val = parseFloat(String(hours).replace(',', '.'));
+          if (!isNaN(val) && val > 0) {
+            timeMap.set(normalizeTitle(title), Math.round(val * 10) / 10);
+          }
+        }
 
-      if (updated > 0) {
-        showToast(updated + ' tempo(s) para zerar atualizado(s)!');
-      } else {
-        showToast('Não foi possível atualizar os tempos agora.');
+        let updated = 0;
+        for (const g of targets) {
+          const key = normalizeTitle(g.title);
+          if (timeMap.has(key)) {
+            g.hltbHours = timeMap.get(key);
+            updated++;
+          } else {
+            for (const [tKey, val] of timeMap.entries()) {
+              if (key.includes(tKey) || tKey.includes(key)) {
+                g.hltbHours = val;
+                updated++;
+                break;
+              }
+            }
+          }
+        }
+
+        saveState();
+        applyViewState();
+
+        if (updated > 0) {
+          showToast(updated + ' tempo(s) para zerar atualizado(s)!');
+        } else {
+          showToast('Nenhum tempo novo foi encontrado.');
+        }
+      } catch (e) {
+        showToast('Falha de rede ao atualizar os tempos.');
+      } finally {
+        isUpdatingTimes = false;
       }
     }
 
