@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>ZeraFila</title>
+  <title>ZeraFila — Backlog de Jogos</title>
   <style>
     :root {
       --bg: #09090B;
@@ -36,15 +36,22 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: calc(env(safe-area-inset-top) + 20px) 16px 100px;
+      padding: calc(env(safe-area-inset-top) + 16px) 16px 100px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      max-width: 720px;
+      max-width: 760px;
       margin-left: auto;
       margin-right: auto;
+    }
+
+    body.home-mode {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.14), transparent 36%),
+        #07070A;
     }
 
     body.suggest-mode {
@@ -92,10 +99,6 @@
       gap: 10px; cursor: pointer; text-align: left; margin-bottom: 4px;
     }
     .nav-item:active { background: rgba(255, 255, 255, 0.05); }
-    .nav-item.active {
-      background: rgba(139, 92, 246, 0.14);
-      border-color: rgba(139, 92, 246, 0.30); color: #FAFAFA;
-    }
     .nav-item.danger { color: #FCA5A5; }
     .nav-item.danger:active { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.28); }
     .nav-item .ico { font-size: 16px; width: 22px; text-align: center; }
@@ -103,7 +106,7 @@
     .drawer-footer { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid var(--border); font-size: 11px; color: var(--dim); line-height: 1.4; }
 
     /* Header */
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
     .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .menu-btn {
       width: 38px; height: 38px; border-radius: 11px;
@@ -121,6 +124,229 @@
     .add-btn {
       background: var(--text); color: var(--bg); border: none; border-radius: 11px;
       padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .top-nav-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+    .top-nav-btn:active { transform: scale(0.98); }
+    .top-nav-btn.active {
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.20), rgba(24, 24, 30, 0.92));
+      border-color: rgba(139, 92, 246, 0.45);
+      color: var(--text);
+    }
+    .top-nav-title {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #E4E4E7;
+      line-height: 1.2;
+    }
+    .top-nav-btn.active .top-nav-title { color: #FFFFFF; }
+    .top-nav-desc {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--dim);
+      line-height: 1.25;
+    }
+    .top-nav-btn.active .top-nav-desc { color: #C4B5FD; }
+
+    /* Home / Landing Page */
+    .home-hero {
+      background: linear-gradient(145deg, rgba(24, 24, 34, 0.95), rgba(10, 10, 14, 0.98));
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 22px;
+      padding: 28px 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .home-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #C4B5FD;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.30);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .home-hero h2 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: linear-gradient(95deg, #FFFFFF, #C4B5FD 65%, #6EE7B7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .home-hero p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #D4D4D8;
+      line-height: 1.55;
+    }
+    .home-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cta-primary {
+      background: #FAFAFA;
+      color: #09090B;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cta-secondary {
+      background: rgba(139, 92, 246, 0.16);
+      color: #E9D5FF;
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .home-privacy-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(18, 18, 21, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .home-privacy-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #6EE7B7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .home-privacy-card p {
+      margin: 0;
+      font-size: 13px;
+      color: #D4D4D8;
+      line-height: 1.5;
+    }
+
+    .home-section-title {
+      margin: 22px 2px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .feature-ico {
+      font-size: 20px;
+      margin-bottom: 8px;
+      display: inline-flex;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+    }
+    .feature-card h4 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .home-psn-card {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.12), rgba(18, 18, 21, 0.96));
+      border: 1px solid rgba(59, 130, 246, 0.30);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .home-psn-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #93C5FD;
+    }
+    .home-psn-card p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: #D4D4D8;
+      line-height: 1.5;
+    }
+    .home-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #C4B5FD;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.32);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .home-footer {
+      text-align: center;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.5;
     }
 
     /* Stats */
@@ -383,22 +609,14 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
-<body>
+<body class="home-mode">
 
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-brand">
       <h2>ZeraFila</h2>
-      <p>Organize, acompanhe e zere seu backlog</p>
+      <p>Ferramentas, backup e manutenção</p>
     </div>
-
-    <div class="nav-label">Telas</div>
-    <button class="nav-item active" id="navCatalog" onclick="switchView('catalog')">
-      <span class="ico">📚</span> Catálogo
-    </button>
-    <button class="nav-item" id="navSuggest" onclick="switchView('suggestions')">
-      <span class="ico">✨</span> Próxima Sugestão
-    </button>
 
     <div class="nav-label">Ferramentas</div>
     <button class="nav-item" onclick="toggleDrawer(false); openImportTimesModal()">
@@ -435,13 +653,99 @@
       <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
       <div style="min-width:0;">
         <h1 id="pageTitle">ZeraFila</h1>
-        <p id="pageSub">Seu backlog de jogos sem estresse</p>
+        <p id="pageSub">Conheça o app e organize seu backlog</p>
       </div>
     </div>
-    <button class="add-btn" onclick="openGameModal()">+ Jogo</button>
+    <button class="add-btn" id="headerAddBtn" style="display:none;" onclick="openGameModal()">+ Jogo</button>
   </div>
 
-  <main id="viewCatalog">
+  <!-- Barra de Navegação Superior -->
+  <nav class="top-nav" aria-label="Navegação principal">
+    <button class="top-nav-btn active" id="navHome" onclick="switchView('home')">
+      <span class="top-nav-title">🏠 Home</span>
+      <span class="top-nav-desc">Sobre o app e privacidade</span>
+    </button>
+    <button class="top-nav-btn" id="navCatalog" onclick="switchView('catalog')">
+      <span class="top-nav-title">📚 Catálogo</span>
+      <span class="top-nav-desc">Organize seu backlog</span>
+    </button>
+    <button class="top-nav-btn" id="navSuggest" onclick="switchView('suggestions')">
+      <span class="top-nav-title">✨ Sugestão</span>
+      <span class="top-nav-desc">O que jogar agora</span>
+    </button>
+  </nav>
+
+  <!-- VIEW: HOME (Landing Page) -->
+  <main id="viewHome">
+    <section class="home-hero">
+      <div class="home-eyebrow">🎮 Menos lista, mais jogos zerados</div>
+      <h2>O seu backlog de jogos, sem estresse.</h2>
+      <p>
+        Sem login, sem ruído social e sem rastreamento. Um app direto ao ponto em dark mode para você saber exatamente <strong>o que jogar agora</strong> e <strong>quanto falta para zerar</strong> o que já começou.
+      </p>
+      <div class="home-cta-row">
+        <button class="cta-primary" onclick="switchView('catalog')">Abrir meu Catálogo →</button>
+        <button class="cta-secondary" onclick="switchView('suggestions')">Ver Próxima Sugestão</button>
+      </div>
+    </section>
+
+    <section class="home-privacy-card">
+      <h3>🛡️ Privacidade e Segurança em primeiro lugar</h3>
+      <p>
+        <strong>Nenhuma informação sua é coletada ou enviada para bancos de dados externos.</strong> Seus jogos e horas ficam salvos exclusivamente no armazenamento local do seu aparelho (<code>localStorage</code>). Se conectar a PSN, o token NPSSO é usado apenas na consulta sem estado e jamais é salvo no servidor ou incluído no backup HTML.
+      </p>
+    </section>
+
+    <div class="home-section-title">O que torna o ZeraFila diferente</div>
+    <div class="home-grid">
+      <div class="feature-card">
+        <div class="feature-ico">📱</div>
+        <h4>Zero conta, 100% local</h4>
+        <p>Você abre e usa. Tudo fica salvo no navegador do seu dispositivo, pronto para funcionar até offline como PWA.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ico">✨</div>
+        <h4>Curadoria para decidir</h4>
+        <p>A tela <strong>Sugestão</strong> separa jogos que estão perto do fim dos que vale mais a pena recomeçar por duração (Curto, Médio e Longo).</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ico">👆</div>
+        <h4>Gestos mobile-first</h4>
+        <p>Arraste pela alça <code>≡</code> para reordenar sua fila ou deslize um jogo de <em>Em progresso</em> para devolvê-lo ao Backlog.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ico">😄</div>
+        <h4>Humor leve no tempo extra</h4>
+        <p>Passou de 20% do tempo estimado para zerar? O card solta uma piadinha discreta lembrando que o jogo virou segunda casa.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ico">💾</div>
+        <h4>Backup HTML legível</h4>
+        <p>Exporte toda a sua lista em um único arquivo <code>.html</code> organizado que você pode abrir em qualquer navegador ou reimportar depois.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ico">🧹</div>
+        <h4>Interface limpa</h4>
+        <p>Sem lixeira poluindo os cards e sem piscar a tela ao marcar ou desmarcar um jogo como zerado.</p>
+      </div>
+    </div>
+
+    <section class="home-psn-card">
+      <h3>🎮 A única "chatice": conectar com a PlayStation</h3>
+      <p>
+        Quer puxar automaticamente seu tempo jogado e capas da PSN? Você só precisa informar seu token temporário <strong>NPSSO</strong>. Mas relaxa: o passo a passo está mastigado — e se não quiser conectar nada, o ZeraFila funciona perfeitamente com cadastro manual.
+      </p>
+      <a class="home-link-btn" href="./guia.html">📖 Ler o Guia Completo e Segurança</a>
+    </section>
+
+    <div class="home-footer">
+      <strong>ZeraFila</strong> — Feito para quem quer menos lista e mais jogos zerados.<br>
+      Use o menu lateral <code>☰</code> para ferramentas, backup em HTML e manutenção.
+    </div>
+  </main>
+
+  <!-- VIEW: CATALOG -->
+  <main id="viewCatalog" style="display: none;">
     <div class="stats-card">
       <div class="stats-top">
         <span class="stats-label">Progresso Geral</span>
@@ -479,6 +783,7 @@
     <div id="sectionsContainer"></div>
   </main>
 
+  <!-- VIEW: SUGGESTIONS -->
   <main id="viewSuggestions" style="display: none;">
     <div class="suggest-banner">
       <div class="eyebrow">Curadoria Inteligente</div>
@@ -596,7 +901,7 @@
 
     let games = [];
     let currentFilter = 'all';
-    let currentView = 'catalog';
+    let currentView = 'home';
     let collapsedSections = {};
     let toastTimer = null;
 
@@ -672,19 +977,39 @@
       currentView = view;
       toggleDrawer(false);
       applyViewState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function applyViewState() {
+      const isHome = currentView === 'home';
+      const isCatalog = currentView === 'catalog';
       const isSuggest = currentView === 'suggestions';
+
+      document.body.classList.toggle('home-mode', isHome);
       document.body.classList.toggle('suggest-mode', isSuggest);
-      document.getElementById('viewCatalog').style.display = isSuggest ? 'none' : 'block';
+
+      document.getElementById('viewHome').style.display = isHome ? 'block' : 'none';
+      document.getElementById('viewCatalog').style.display = isCatalog ? 'block' : 'none';
       document.getElementById('viewSuggestions').style.display = isSuggest ? 'block' : 'none';
-      document.getElementById('navCatalog').classList.toggle('active', !isSuggest);
+
+      document.getElementById('navHome').classList.toggle('active', isHome);
+      document.getElementById('navCatalog').classList.toggle('active', isCatalog);
       document.getElementById('navSuggest').classList.toggle('active', isSuggest);
-      document.getElementById('pageTitle').innerText = isSuggest ? 'Próxima Sugestão' : 'ZeraFila';
-      document.getElementById('pageSub').innerText = isSuggest ? 'Escolha pela sua vibe de hoje' : 'Seu backlog de jogos sem estresse';
-      if (isSuggest) renderSuggestions();
-      else renderCatalog();
+
+      document.getElementById('headerAddBtn').style.display = isCatalog ? 'inline-block' : 'none';
+
+      if (isHome) {
+        document.getElementById('pageTitle').innerText = 'ZeraFila';
+        document.getElementById('pageSub').innerText = 'Conheça o app e organize seu backlog';
+      } else if (isCatalog) {
+        document.getElementById('pageTitle').innerText = 'Catálogo';
+        document.getElementById('pageSub').innerText = 'Aqui você cataloga e acompanha seu backlog';
+        renderCatalog();
+      } else {
+        document.getElementById('pageTitle').innerText = 'Próxima Sugestão';
+        document.getElementById('pageSub').innerText = 'Escolha o próximo jogo pela sua vibe de hoje';
+        renderSuggestions();
+      }
     }
 
     function setFilter(filter, el) {

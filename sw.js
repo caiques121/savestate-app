@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zerafila-v4';
+const CACHE_NAME = 'zerafila-v5';
 const ASSETS = [
   './',
   './index.html',
