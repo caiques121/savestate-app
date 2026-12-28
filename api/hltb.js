@@ -17,6 +17,17 @@ export default async function handler(req, res) {
       .replace(/\s+/g, ' ')
       .trim();
 
+  const parseHours = (val) => {
+    if (val === null || val === undefined || val === '') return null;
+    if (typeof val === 'number' && !isNaN(val) && val > 0) {
+      return Math.round(val * 10) / 10;
+    }
+    const match = String(val).replace(',', '.').match(/\d+(\.\d+)?/);
+    if (!match) return null;
+    const num = parseFloat(match[0]);
+    return !isNaN(num) && num > 0 ? Math.round(num * 10) / 10 : null;
+  };
+
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   // MODO LOTE: POST { titles: ["Jogo 1", "Jogo 2", ...] }
@@ -29,8 +40,9 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Informe ao menos um jogo.' });
     }
 
-    const prompt = `Informe a duração média apenas da campanha principal (Main Story, em horas) para cada um dos jogos abaixo. Considere médias conhecidas como HowLongToBeat. Se não souber ou não for um jogo com campanha, use null.
-Responda SOMENTE com um objeto JSON onde cada CHAVE é exatamente o mesmo nome da lista que enviei e cada VALOR é o número de horas (ou null).
+    const prompt = `Informe a duração média apenas da campanha principal (Main Story, em horas) para cada jogo abaixo. Considere médias conhecidas como HowLongToBeat. Se não souber ou não tiver campanha, use null.
+Responda SOMENTE com um array JSON no formato:
+[{"input": "EXATAMENTE o mesmo nome enviado", "hours": numero_ou_null}]
 
 Lista de jogos:
 ${rawList.map((t) => `- ${t}`).join('\n')}`;
@@ -73,10 +85,16 @@ ${rawList.map((t) => `- ${t}`).join('\n')}`;
       }
 
       const results = {};
-      for (const [k, v] of Object.entries(parsed || {})) {
-        const num = typeof v === 'number' ? v : parseFloat(String(v).replace(',', '.'));
-        if (!isNaN(num) && num > 0) {
-          results[k] = Math.round(num * 10) / 10;
+      if (Array.isArray(parsed)) {
+        for (const item of parsed) {
+          if (!item || !item.input) continue;
+          const h = parseHours(item.hours);
+          if (h !== null) results[String(item.input).trim()] = h;
+        }
+      } else if (parsed && typeof parsed === 'object') {
+        for (const [k, v] of Object.entries(parsed)) {
+          const h = parseHours(v);
+          if (h !== null) results[k] = h;
         }
       }
 
@@ -142,11 +160,7 @@ ${rawList.map((t) => `- ${t}`).join('\n')}`;
       });
     }
 
-    const rawHours = parsed && parsed.hours;
-    const hours =
-      typeof rawHours === 'number' && !isNaN(rawHours) && rawHours > 0
-        ? Math.round(rawHours * 10) / 10
-        : null;
+    const hours = parseHours(parsed && parsed.hours);
 
     if (hours === null) {
       return res.status(404).json({
