@@ -177,7 +177,7 @@ ${rawList.map((t) => `- ${t}`).join('\n')}`;
     });
   } catch (err) {
     return res.status(502).json({
-      error: 'Falha ao consultar a Gemini API.',
+      error: 'Falha ao consultar a API.',
       details: err && err.message ? err.message : String(err)
     });
   }
