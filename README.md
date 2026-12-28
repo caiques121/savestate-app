@@ -1,7 +1,6 @@
 # ZeraFila — O seu backlog de jogos, sem estresse
 
-> **Por que este app existe?**
-> O criador do **ZeraFila** testou vários apps e sites de backlog disponíveis por aí — e nenhum deles resolveu o problema real do jeito que ele precisava. Alguns eram cheios de ruído social, outros exigiam cadastro obrigatório, cadastros lentos ou escondiam o que mais importa: **o que eu jogo agora e quanto falta para eu zerar o que já comecei?**
+> **Por que este app existe?** O criador do **ZeraFila** testou vários apps e sites de backlog disponíveis por aí — e nenhum deles resolveu o problema real do jeito que ele precisava. Alguns eram cheios de ruído social, outros exigiam cadastro obrigatório, cadastros lentos ou escondiam o que mais importa: **o que eu jogo agora e quanto falta para eu zerar o que já comecei?**
 >
 > O ZeraFila nasceu de uma frustração simples e virou um app direto ao ponto: dark mode confortável, sem login, sem rastreamento, com gestos rápidos no celular e uma curadoria honesta para tirar você da paralisia na frente da sua biblioteca.
 
@@ -20,18 +19,27 @@
 
 ---
 
+## A única "chatice": conectar com a PlayStation
+
+Se você quiser que o app puxe automaticamente o seu **tempo jogado e troféus** (na versão com integração PSN / Scriptable), existe uma única "chatisse": se autenticar na PlayStation usando o seu token **NPSSO**.
+
+Mas relaxa: o passo a passo no **`guia.html`** está bem mastigado e é rapidinho de fazer — tenta aí! E se não quiser conectar conta nenhuma, o ZeraFila continua funcionando perfeitamente com registro manual ou importação de tempos.
+
+---
+
 ## Guia Completo de Uso (e integração PSN / Segurança)
 
-Quer aprender a usar todos os recursos, instalar o ZeraFila no iPhone ou Android como aplicativo, importar tempos em lote e entender **como obter o token da PSN (NPSSO) com total transparência sobre segurança**?
+Quer aprender a usar todos os recursos, instalar o ZeraFila no iPhone ou Android como aplicativo, importar tempos em lote e seguir o passo a passo do token da PSN (NPSSO) com **total transparência sobre segurança**?
 
 Abra o arquivo **`guia.html`** incluído neste pacote no seu navegador (ou acesse `seu-link/guia.html` depois de publicar).
 
 No guia você encontra:
+
 1. Como instalar o ZeraFila como PWA no iPhone e Android.
 2. Como usar Catálogo, Seções Colapsáveis, Gestos e Próxima Sugestão.
 3. Como importar tempos estimados em lote via JSON.
 4. Como exportar e restaurar backups em HTML.
-5. Passo a passo transparente para obter o token **NPSSO** da PlayStation Network (para quem usa a versão com integração PSN / Scriptable) e **por que sua segurança é prioridade**.
+5. Passo a passo transparente para obter o token **NPSSO** da PlayStation Network e **por que sua segurança é prioridade**.
 
 ---
 
@@ -56,6 +64,7 @@ README.md      # Este arquivo
 ## Privacidade e Transparência
 
 O ZeraFila foi projetado com o princípio de **mínimo privilégio**:
+
 * Não há servidor próprio coletando seus dados.
 * Não há analytics invasivo nem anúncios.
 * Seu backlog pertence exclusivamente a você e fica no seu navegador/dispositivo.
