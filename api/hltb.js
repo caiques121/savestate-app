@@ -3,6 +3,13 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Use GET ou POST.' });
   }
 
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(500).json({
+      error: 'Configure a variável GEMINI_API_KEY na Vercel.'
+    });
+  }
+
   const rawTitle =
     req.method === 'POST'
       ? (req.body && req.body.title) || ''
@@ -10,7 +17,7 @@ export default async function handler(req, res) {
 
   const title = String(rawTitle)
     .replace(/[®™©]/g, '')
-    .replace(/\b(PS4|PS5|PlayStation®?5|Definitive Edition|Special Edition|Remastered)\b/gi, '')
+    .replace(/\b(PS4|PS5|PlayStation®?5)\b/gi, '')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -18,75 +25,70 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Informe o nome do jogo.' });
   }
 
-  const payload = {
-    searchType: 'games',
-    searchTerms: title.split(/\s+/).filter(Boolean),
-    searchPage: 1,
-    size: 10,
-    searchOptions: {
-      games: {
-        userId: 0,
-        platform: '',
-        sortCategory: 'popular',
-        rangeCategory: 'main',
-        rangeTime: { min: null, max: null },
-        gameplay: { perspective: '', flow: '', genre: '', difficulty: '' },
-        rangeYear: { min: '', max: '' },
-        modifier: ''
-      },
-      users: { sortCategory: 'postcount' },
-      lists: { sortCategory: 'follows' },
-      filter: '',
-      sort: 0,
-      randomizer: 0
-    }
-  };
+  const prompt = `Informe a duração média apenas da campanha principal (Main Story, em horas) do jogo "${title}". Considere médias conhecidas como HowLongToBeat. Se não souber ou não for um jogo com campanha, retorne null. Responda SOMENTE em JSON no formato: {"title": "nome oficial do jogo", "hours": numero_ou_null}`;
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   try {
-    const resp = await fetch('https://howlongtobeat.com/api/search', {
+    const resp = await fetch(url, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json, text/plain, */*',
-        'Origin': 'https://howlongtobeat.com',
-        'Referer': 'https://howlongtobeat.com/',
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-      },
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.1,
+          responseMimeType: 'application/json'
+        }
+      })
     });
 
     if (!resp.ok) {
+      const errText = await resp.text();
       return res.status(502).json({
-        error: 'HowLongToBeat bloqueou a consulta.',
-        details: `HTTP ${resp.status}`
+        error: 'Erro ao consultar a Gemini API.',
+        details: `HTTP ${resp.status}: ${errText}`
       });
     }
 
-    const json = await resp.json();
-    const list = Array.isArray(json.data) ? json.data : [];
+    const data = await resp.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
 
-    if (list.length === 0) {
-      return res.status(404).json({ error: 'Jogo não encontrado no HowLongToBeat.', title });
+    if (!text) {
+      return res.status(404).json({ error: 'Resposta vazia da Gemini API.', title });
     }
 
-    const best = list.find((item) => item && item.comp_main > 0) || list[0];
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      return res.status(502).json({
+        error: 'Resposta inválida da Gemini API.',
+        details: text
+      });
+    }
+
+    const rawHours = parsed && parsed.hours;
     const hours =
-      best && best.comp_main > 0 ? Math.round((best.comp_main / 3600) * 10) / 10 : null;
+      typeof rawHours === 'number' && !isNaN(rawHours) && rawHours > 0
+        ? Math.round(rawHours * 10) / 10
+        : null;
 
     if (hours === null) {
-      return res.status(404).json({ error: 'Duração da campanha indisponível.', title });
+      return res.status(404).json({
+        error: 'Duração da campanha indisponível para este título.',
+        title
+      });
     }
 
     res.setHeader('Cache-Control', 's-maxage=86400, stale-while-revalidate=604800');
     return res.status(200).json({
-      title: best.game_name || title,
+      title: parsed.title || title,
       hours,
-      source: 'howlongtobeat'
+      source: 'gemini'
     });
   } catch (err) {
     return res.status(502).json({
-      error: 'Falha ao consultar o HowLongToBeat.',
+      error: 'Falha ao consultar a Gemini API.',
       details: err && err.message ? err.message : String(err)
     });
   }
