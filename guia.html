@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZeraFila — Guia Completo & Segurança</title>
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #121215;
+      --surface-2: #18181B;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --dim: #71717A;
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --blue: #3B82F6;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --purple: #8B5CF6;
+      --purple-soft: rgba(139, 92, 246, 0.14);
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 16px 80px;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(139, 92, 246, 0.16), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.10), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 28px; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    .brand span {
+      font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #FAFAFA, #C4B5FD);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .back-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      text-decoration: none; padding: 8px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 600;
+    }
+    .back-btn:hover { background: var(--surface-2); }
+
+    .hero {
+      background: linear-gradient(145deg, #131318, #0D0D12);
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 26px 22px; margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #C4B5FD; margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+    .hero p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .toc {
+      display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0;
+    }
+    .toc a {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; text-decoration: none;
+    }
+    .toc a:hover { color: var(--text); border-color: rgba(139, 92, 246, 0.45); }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 12px; font-size: 18px; font-weight: 800;
+      display: flex; align-items: center; gap: 8px; letter-spacing: -0.01em;
+    }
+    h3 { margin: 16px 0 6px; font-size: 14px; font-weight: 700; color: #E4E4E7; }
+    p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+    ul, ol { margin: 8px 0 12px; padding-left: 20px; color: var(--muted); font-size: 14px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    code {
+      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border);
+      padding: 1px 6px; border-radius: 6px; font-size: 12px; color: #C4B5FD;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    pre {
+      background: #09090B; border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; overflow-x: auto;
+      font-size: 12px; color: #D4D4D8; margin: 10px 0 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .callout {
+      border-radius: 12px; padding: 14px 16px; margin: 14px 0;
+      font-size: 13px; line-height: 1.5; border: 1px solid var(--border);
+    }
+    .callout strong { display: block; margin-bottom: 4px; }
+    .c-green { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.30); color: #A7F3D0; }
+    .c-amber { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.30); color: #FDE68A; }
+    .c-blue  { background: var(--blue-soft);  border-color: rgba(59, 130, 246, 0.30); color: #BFDBFE; }
+    .c-red   { background: var(--red-soft);   border-color: rgba(239, 68, 68, 0.30);  color: #FECACA; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
+    .mini-card {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .mini-card h4 { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--text); }
+    .mini-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    footer {
+      text-align: center; color: var(--dim); font-size: 12px;
+      margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand">
+        <img src="./icon.svg" alt="ZeraFila" onerror="this.style.display='none'">
+        <span>ZeraFila</span>
+      </div>
+      <a class="back-btn" href="./index.html">← Voltar para o App</a>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">Manual Oficial</div>
+      <h1>Guia Completo do ZeraFila</h1>
+      <p>Tudo o que você precisa para instalar, organizar seu backlog, usar gestos rápidos, fazer backup seguro e entender como funciona o token da PlayStation Network (NPSSO) com transparência total.</p>
+      <div class="toc">
+        <a href="#instalar">1. Instalar como App</a>
+        <a href="#recursos">2. Recursos & Gestos</a>
+        <a href="#sugestoes">3. Próxima Sugestão</a>
+        <a href="#backup">4. Backup em HTML</a>
+        <a href="#psn">5. Token da PSN (NPSSO)</a>
+        <a href="#seguranca">6. Segurança & Privacidade</a>
+      </div>
+    </div>
+
+    <section id="instalar">
+      <h2>1. Instalar o ZeraFila no celular (PWA)</h2>
+      <p>O ZeraFila funciona como um aplicativo nativo em tela cheia, sem ocupar espaço e sem precisar baixar da App Store ou Play Store:</p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>iPhone (Safari)</h4>
+          <p>1. Abra o link do ZeraFila no <strong>Safari</strong>.<br>2. Toque no ícone de <strong>Compartilhar</strong>.<br>3. Escolha <strong>Adicionar à Tela de Início</strong> e confirme.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Android (Chrome)</h4>
+          <p>1. Abra o link no <strong>Google Chrome</strong>.<br>2. Toque no menu <strong>⋮</strong> no canto superior direito.<br>3. Escolha <strong>Instalar app</strong> (ou <em>Adicionar à tela inicial</em>).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <h2>2. Recursos e gestos do dia a dia</h2>
+      <ul>
+        <li><strong>Adicionar ou editar um jogo:</strong> clique em <code>+ Jogo</code> no topo para cadastrar título, status, horas jogadas, estimativa para zerar e URL da capa. Para editar ou excluir qualquer jogo depois, basta <strong>tocar no card</strong> (os cards ficam limpos, sem botão de lixeira exposto).</li>
+        <li><strong>Marcar como zerado:</strong> toque no botão circular à direita do card. A tela atualiza na hora, sem piscar.</li>
+        <li><strong>Seções colapsáveis:</strong> toque no cabeçalho de <em>Em progresso</em>, <em>Backlog</em> ou <em>Concluídos</em> para recolher ou expandir a lista. O estado fica salvo durante a sessão.</li>
+        <li><strong>Reordenar sua fila:</strong> segure a alça <code>≡</code> à esquerda do card e arraste para cima ou para baixo para definir sua prioridade.</li>
+        <li><strong>Arrastar para devolver ao Backlog:</strong> apenas na seção <strong>Em progresso</strong>, deslize qualquer card para a direita ou para a esquerda para devolvê-lo automaticamente ao Backlog.</li>
+        <li><strong>Aviso de tempo excedido (+20%):</strong> quando suas horas jogadas ultrapassam 20% do tempo estimado para zerar, o card exibe uma piadinha leve mostrando quanto você passou da estimativa.</li>
+        <li><strong>Importar tempos em lote (JSON):</strong> abra o menu lateral <code>☰</code> → <em>Importar tempos (JSON)</em> e cole um objeto no formato abaixo para preencher as estimativas de vários jogos de uma vez:</li>
+      </ul>
+      <pre>{
+  "Hades": 22,
+  "Celeste": 8.5,
+  "Hollow Knight": 27
+}</pre>
+    </section>
+
+    <section id="sugestoes">
+      <h2>3. Como funciona a tela "Próxima Sugestão"</h2>
+      <p>Pelo menu lateral <code>☰</code> → <strong>Próxima Sugestão</strong>, o ZeraFila analisa os jogos que possuem <strong>tempo estimado preenchido</strong> e separa sua fila em quatro grupos:</p>
+      <ul>
+        <li><strong>Falta pouco pra zerar:</strong> jogos em andamento com 5h ou mais jogadas (e jogados nos últimos 3 meses), ordenados pelo que está mais perto do fim.</li>
+        <li><strong>Começar do Zero — Curto (até 15h):</strong> ideais para zerar em um fim de semana.</li>
+        <li><strong>Começar do Zero — Médio (15h a 30h):</strong> experiências equilibradas para algumas semanas.</li>
+        <li><strong>Começar do Zero — Longo (30h+):</strong> campanhas épicas para mergulhar de cabeça.</li>
+      </ul>
+      <div class="callout c-blue">
+        <strong>Regra inteligente dos 3 meses</strong>
+        Se você tem um jogo parado há mais de 3 meses ou com menos de 5 horas jogadas, o ZeraFila sugere ele em <em>Começar do Zero</em> com o selo <em>Recomeçar</em>, ajudando a não deixar jogos esquecidos no meio do caminho.
+      </div>
+    </section>
+
+    <section id="backup">
+      <h2>4. Backup seguro em HTML (exportar e restaurar)</h2>
+      <p>Como seus dados ficam salvos localmente no seu dispositivo (sem conta e sem servidor), o <strong>Backup em HTML</strong> é o jeito mais seguro de guardar ou transferir sua lista:</p>
+      <ol>
+        <li>Abra o menu lateral <code>☰</code> → <strong>Exportar backup (HTML)</strong>.</li>
+        <li>O app gera um arquivo <code>ZeraFila_Backup_AAAA-MM-DD.html</code>. Você pode abri-lo no computador ou celular para ver sua tabela completa de jogos.</li>
+        <li>Para restaurar em outro aparelho (ou migrar do Scriptable para a versão Web), abra <code>☰</code> → <strong>Importar backup (HTML)</strong> e escolha se deseja <strong>Mesclar</strong> com a lista atual ou <strong>Substituir tudo</strong>.</li>
+      </ol>
+      <div class="callout c-green">
+        <strong>Sem dados sensíveis no backup</strong>
+        O arquivo de backup exporta exclusivamente seus jogos, status, horas e progresso. Nenhum token, cookie ou chave de API é incluído.
+      </div>
+    </section>
+
+    <section id="psn">
+      <h2>5. Como pegar o token da PSN (NPSSO)</h2>
+      <p><em>Nota: a sincronização automática com a PlayStation Network está disponível na versão Scriptable (iOS). Na versão Web/PWA você registra suas horas diretamente no card ou via importação.</em></p>
+      <p>Para conectar a versão Scriptable à sua conta PlayStation e puxar automaticamente horas jogadas e troféus, você precisa do seu token <strong>NPSSO</strong> (um código temporário de 64 caracteres gerado pela própria Sony):</p>
+      <ol>
+        <li>No navegador do celular ou computador, acesse o site oficial da PlayStation (<code>store.playstation.com</code>) e faça login normalmente na sua conta.</li>
+        <li>Na <strong>mesma aba</strong> (já logado), abra o endereço abaixo:<br>
+          <code>https://ca.account.sony.com/api/v1/ssocookie</code></li>
+        <li>Você verá uma página simples de texto parecida com:<br>
+          <code>{"npsso":"SEU_TOKEN_DE_64_CARACTERES_AQUI"}</code></li>
+        <li>Copie <strong>apenas</strong> o código de 64 caracteres que está dentro das aspas (sem as aspas e sem espaços).</li>
+        <li>No app (Scriptable), abra <code>☰</code> → <strong>Conectar PSN</strong> e cole esse código.</li>
+      </ol>
+      <div class="callout c-amber">
+        <strong>Validade do token</strong>
+        O token NPSSO expira automaticamente após cerca de 60 dias (ou sempre que você altera a senha ou encerra a sessão na Sony). Quando isso acontecer, basta repetir os passos acima para gerar um novo.
+      </div>
+    </section>
+
+    <section id="seguranca">
+      <h2>6. Transparência e Segurança — o que você precisa saber</h2>
+      <p>A gente acredita em <strong>transparência total</strong> sobre como seus dados e tokens funcionam:</p>
+      <ul>
+        <li><strong>O que é o NPSSO?</strong> É um cookie de sessão da Sony que dá acesso temporário de leitura à sua conta (como lista de jogos e troféus). Ele não é a sua senha, mas <strong>deve ser tratado como um dado sensível</strong>.</li>
+        <li><strong>Para onde vai o seu token?</strong> O ZeraFila <strong>não possui servidor intermediário</strong>, não envia seu NPSSO para nenhum desenvolvedor e não armazena nada em banco de dados externo. Na versão Scriptable, ele fica salvo exclusivamente no armazenamento local do seu próprio iPhone (<code>psn_config.json</code>) e conversa direto com os servidores oficiais da Sony.</li>
+        <li><strong>O backup nunca vaza seu token:</strong> ao exportar seu backlog em HTML para guardar na nuvem ou mandar para alguém, o arquivo <code>psn_config.json</code> é completamente ignorado.</li>
+        <li><strong>O que NUNCA fazer:</strong> nunca compartilhe seu token NPSSO com terceiros, em prints, em grupos ou em sites desconhecidos.</li>
+        <li><strong>Como revogar o acesso a qualquer momento:</strong> basta escolher <em>Desconectar PSN</em> no app (o arquivo local é apagado) ou, se quiser invalidar o token lá na Sony, alterar sua senha / encerrar todas as sessões ativas em <code>account.sony.com</code>.</li>
+      </ul>
+      <div class="callout c-red">
+        <strong>Resumo honesto</strong>
+        O ZeraFila foi feito para ser simples, local e sob seu controle. Só use a integração com a PSN se você entender e concordar com o funcionamento do cookie NPSSO descrito acima — o app funciona perfeitamente mesmo sem conectar nenhuma conta externa.
+      </div>
+    </section>
+
+    <footer>
+      ZeraFila — Feito para quem quer menos lista e mais jogos zerados.
+    </footer>
+  </div>
+</body>
+</html>

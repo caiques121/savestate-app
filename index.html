@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#09090B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ZeraFila">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <title>ZeraFila</title>
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #121215;
+      --surface-hover: #18181B;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --dim: #71717A;
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --blue: #3B82F6;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --purple: #8B5CF6;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: calc(env(safe-area-inset-top) + 20px) 16px 100px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    body.suggest-mode {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.20), transparent 42%),
+        radial-gradient(circle at 90% 18%, rgba(245, 158, 11, 0.14), transparent 38%),
+        #07070A;
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      z-index: 900; opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: 276px; max-width: 82vw;
+      background: #0F0F13; border-right: 1px solid var(--border);
+      z-index: 950; padding: calc(env(safe-area-inset-top) + 32px) 16px 32px;
+      display: flex; flex-direction: column;
+      transform: translateX(-100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 20px 0 40px rgba(0, 0, 0, 0.55);
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-brand { padding: 0 8px 18px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .drawer-brand h2 {
+      margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #FAFAFA, #C4B5FD);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .drawer-brand p { margin: 4px 0 0; font-size: 11px; color: var(--dim); }
+
+    .nav-label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--dim); padding: 0 10px; margin: 12px 0 6px;
+    }
+    .nav-item {
+      width: 100%; background: transparent; border: 1px solid transparent;
+      color: var(--muted); padding: 11px 12px; border-radius: 12px;
+      font-size: 14px; font-weight: 600; display: flex; align-items: center;
+      gap: 10px; cursor: pointer; text-align: left; margin-bottom: 4px;
+    }
+    .nav-item:active { background: rgba(255, 255, 255, 0.05); }
+    .nav-item.active {
+      background: rgba(139, 92, 246, 0.14);
+      border-color: rgba(139, 92, 246, 0.30); color: #FAFAFA;
+    }
+    .nav-item .ico { font-size: 16px; width: 22px; text-align: center; }
+
+    .drawer-footer { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid var(--border); font-size: 11px; color: var(--dim); line-height: 1.4; }
+
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-btn {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-size: 18px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .header h1 {
+      margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.03em;
+      background: linear-gradient(90deg, #FAFAFA, #A5B4FC);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .header p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+    .add-btn {
+      background: var(--text); color: var(--bg); border: none; border-radius: 11px;
+      padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+
+    /* Stats */
+    .stats-card {
+      background: linear-gradient(145deg, #131318, #0E0E12);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 16px;
+    }
+    .stats-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .stats-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
+    .stats-pct { font-size: 16px; font-weight: 800; color: var(--green); }
+    .progress-track { width: 100%; height: 6px; background: #27272A; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #10B981, #34D399); border-radius: 999px; transition: width 0.28s ease; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .kpi-icon { font-size: 14px; }
+    .kpi-val { font-size: 20px; font-weight: 800; line-height: 1.1; }
+    .kpi-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--dim); }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 8px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer;
+    }
+    .tab.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+
+    /* Collapsible Sections */
+    .section-block { margin-bottom: 16px; }
+    .section-toggle {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      color: var(--text);
+      margin-bottom: 10px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .section-toggle:active { background: rgba(255, 255, 255, 0.07); }
+    .section-toggle-left { display: flex; align-items: center; gap: 8px; }
+    .section-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #E4E4E7; }
+    .section-count {
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: var(--muted);
+    }
+    .section-chevron {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: var(--muted);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .section-block.collapsed .section-chevron { transform: rotate(-90deg); }
+    .section-block.collapsed .section-toggle { margin-bottom: 0; opacity: 0.85; }
+    .section-block.collapsed .list,
+    .section-block.collapsed .swipe-hint { display: none; }
+
+    .section-block.sec-prog .section-toggle { border-color: rgba(59, 130, 246, 0.28); background: rgba(59, 130, 246, 0.07); }
+    .section-block.sec-prog .section-count { background: rgba(59, 130, 246, 0.2); color: #93C5FD; }
+    .section-block.sec-done .section-toggle { border-color: rgba(16, 185, 129, 0.24); background: rgba(16, 185, 129, 0.06); }
+    .section-block.sec-done .section-count { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; }
+
+    .swipe-hint {
+      font-size: 10px; color: #93C5FD; opacity: 0.8; margin: -4px 4px 8px;
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+    }
+
+    /* Cards */
+    .list { display: flex; flex-direction: column; gap: 10px; min-height: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 11px 12px 11px 10px; display: flex; align-items: center; gap: 10px; position: relative;
+      user-select: none; -webkit-user-select: none;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+      will-change: transform;
+    }
+    .card.dragging {
+      transition: none; opacity: 0.94; background: #1E1E24; border-color: rgba(139, 92, 246, 0.7);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); z-index: 100; transform: scale(1.02);
+    }
+    .card.swiping { transition: none; }
+    .card.swipe-ready {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), #121215 35%, #121215 65%, rgba(245, 158, 11, 0.14));
+    }
+
+    .drag-handle { color: #52525B; font-size: 18px; font-weight: 700; padding: 6px 2px; cursor: grab; touch-action: none; flex-shrink: 0; }
+    .cover {
+      width: 48px; height: 48px; border-radius: 8px; object-fit: cover;
+      background: #0F0F12; border: 1px solid var(--border); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .info { flex: 1; min-width: 0; cursor: pointer; }
+    .title { font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 5px; }
+    .title.done { color: var(--dim); text-decoration: line-through; }
+
+    .meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .psn-meta { display: flex; align-items: center; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
+    .psn-chip { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: #D4D4D8; }
+    .hltb-chip { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background: var(--purple-soft); border: 1px solid rgba(139, 92, 246, 0.30); color: #C4B5FD; cursor: pointer; }
+    .add-hours-chip {
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: rgba(139, 92, 246, 0.14); border: 1px dashed rgba(139, 92, 246, 0.55);
+      color: #C4B5FD; cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
+    }
+
+    .overtime-joke {
+      margin-top: 6px;
+      font-size: 10px; font-weight: 600; line-height: 1.3;
+      color: #FCD34D; background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: 7px; padding: 4px 7px; display: inline-block;
+    }
+
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 600; }
+    .badge .dot { width: 5px; height: 5px; border-radius: 50%; }
+    .b-todo { background: rgba(161, 161, 170, 0.14); color: #A1A1AA; }
+    .b-todo .dot { background: #A1A1AA; }
+    .b-prog { background: var(--blue-soft); color: var(--blue); }
+    .b-prog .dot { background: var(--blue); }
+    .b-done { background: var(--green-soft); color: var(--green); }
+    .b-done .dot { background: var(--green); }
+    .date { font-size: 10px; color: var(--dim); }
+
+    .actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .check-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid #3F3F46; background: transparent; color: transparent;
+      display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+    .check-btn:active { transform: scale(0.9); }
+    .check-btn.checked { background: var(--green); border-color: var(--green); color: #052E16; }
+    .empty { text-align: center; padding: 22px 16px; color: var(--dim); font-size: 13px; border: 1px dashed var(--border); border-radius: var(--radius); }
+
+    /* Suggestions */
+    .suggest-banner {
+      border-radius: 18px; padding: 18px 16px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(15, 15, 22, 0.85));
+      border: 1px solid rgba(139, 92, 246, 0.28); margin-bottom: 18px;
+    }
+    .suggest-banner .eyebrow { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #C4B5FD; }
+    .suggest-banner h2 { margin: 4px 0 4px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .suggest-banner p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    .vibe-section { margin-bottom: 22px; }
+    .vibe-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .vibe-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .vibe-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vibe-count {
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E4E4E7; flex-shrink: 0;
+    }
+    .vibe-sub { font-size: 11px; color: var(--dim); font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+
+    .hero-carousel { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .hero-carousel::-webkit-scrollbar { display: none; }
+    .hero-card {
+      min-width: 245px; max-width: 245px;
+      background: linear-gradient(160deg, rgba(28, 28, 36, 0.92), rgba(14, 14, 19, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 18px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .hero-card.vibe-almost { border-color: rgba(245, 158, 11, 0.35); }
+    .hero-card.vibe-short  { border-color: rgba(16, 185, 129, 0.32); }
+    .hero-card.vibe-med    { border-color: rgba(59, 130, 246, 0.32); }
+    .hero-card.vibe-long   { border-color: rgba(139, 92, 246, 0.32); }
+
+    .hero-top { display: flex; gap: 12px; align-items: center; }
+    .hero-cover {
+      width: 62px; height: 62px; border-radius: 12px; object-fit: cover;
+      background: #0B0B0F; border: 1px solid var(--border); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .hero-info { flex: 1; min-width: 0; }
+    .hero-title { font-size: 14px; font-weight: 700; color: #FAFAFA; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .hero-meta { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+
+    .mini-bar-wrap { width: 100%; height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+    .mini-bar-fill { height: 100%; background: linear-gradient(90deg, #F59E0B, #FBBF24); border-radius: 999px; }
+
+    .hero-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; gap: 6px; }
+    .hero-pill { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: #E4E4E7; white-space: nowrap; }
+    .hero-btn { background: #FAFAFA; color: #09090B; border: none; border-radius: 9px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .vibe-empty {
+      background: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(255, 255, 255, 0.1);
+      border-radius: 14px; padding: 16px; font-size: 12px; color: var(--dim); text-align: center;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      z-index: 1000; display: none; align-items: flex-end; justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 520px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal {
+      width: 100%; max-width: 420px;
+      background: #121215; border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+    }
+    .modal h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+    .modal p.modal-sub { margin: 0 0 16px; font-size: 12px; color: var(--muted); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.04em; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: #09090B; border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text); font-size: 14px; font-family: inherit;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--purple); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .btn {
+      flex: 1; padding: 11px 14px; border-radius: 11px; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--border); cursor: pointer; background: var(--surface-hover); color: var(--text);
+    }
+    .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .btn-danger { background: var(--red-soft); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.35); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: calc(env(safe-area-inset-bottom) + 24px); left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #18181B; border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FAFAFA; padding: 9px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; z-index: 1200;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-brand">
+      <h2>ZeraFila</h2>
+      <p>Organize, acompanhe e zere seu backlog</p>
+    </div>
+
+    <div class="nav-label">Telas</div>
+    <button class="nav-item active" id="navCatalog" onclick="switchView('catalog')">
+      <span class="ico">📚</span> Catálogo
+    </button>
+    <button class="nav-item" id="navSuggest" onclick="switchView('suggestions')">
+      <span class="ico">✨</span> Próxima Sugestão
+    </button>
+
+    <div class="nav-label">Ferramentas</div>
+    <button class="nav-item" onclick="toggleDrawer(false); openImportTimesModal()">
+      <span class="ico">⏱️</span> Importar tempos (JSON)
+    </button>
+
+    <div class="nav-label">Backup Seguro</div>
+    <button class="nav-item" onclick="toggleDrawer(false); exportBackupHtml()">
+      <span class="ico">💾</span> Exportar backup (HTML)
+    </button>
+    <button class="nav-item" onclick="toggleDrawer(false); triggerImportBackup()">
+      <span class="ico">📥</span> Importar backup (HTML)
+    </button>
+    <input type="file" id="backupFileInput" accept=".html,.htm,text/html" style="display:none" onchange="handleImportBackupFile(event)">
+
+    <div class="drawer-footer">
+      Seus dados ficam salvos localmente neste aparelho. Use o Backup HTML para transferir entre dispositivos.
+    </div>
+  </aside>
+
+  <div class="header">
+    <div class="header-left">
+      <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
+      <div style="min-width:0;">
+        <h1 id="pageTitle">ZeraFila</h1>
+        <p id="pageSub">Seu backlog de jogos sem estresse</p>
+      </div>
+    </div>
+    <button class="add-btn" onclick="openGameModal()">+ Jogo</button>
+  </div>
+
+  <main id="viewCatalog">
+    <div class="stats-card">
+      <div class="stats-top">
+        <span class="stats-label">Progresso Geral</span>
+        <span class="stats-pct" id="pctText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-icon">✅</div>
+          <div class="kpi-val" id="countDone" style="color: #10B981;">0</div>
+          <div class="kpi-lbl">Zerados</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-icon">⏳</div>
+          <div class="kpi-val" id="countPending" style="color: #3B82F6;">0</div>
+          <div class="kpi-lbl">Faltam</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-icon">⏱</div>
+          <div class="kpi-val" id="totalHours" style="color: #F59E0B;">0h</div>
+          <div class="kpi-lbl">Jogadas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="setFilter('all', this)">Todos</button>
+      <button class="tab" onclick="setFilter('Em progresso', this)">Em progresso</button>
+      <button class="tab" onclick="setFilter('Não iniciado', this)">Backlog</button>
+      <button class="tab" onclick="setFilter('Finalizado', this)">Concluídos</button>
+    </div>
+
+    <div id="sectionsContainer"></div>
+  </main>
+
+  <main id="viewSuggestions" style="display: none;">
+    <div class="suggest-banner">
+      <div class="eyebrow">Curadoria Inteligente</div>
+      <h2>O que jogar agora?</h2>
+      <p>Jogos com menos de 5h jogadas ou parados há mais de 3 meses entram em "Começar do Zero".</p>
+    </div>
+    <div id="suggestionsContent"></div>
+  </main>
+
+  <!-- Modal Adicionar / Editar Jogo -->
+  <div class="modal-backdrop" id="gameModalBackdrop" onclick="if(event.target===this) closeGameModal()">
+    <div class="modal">
+      <h3 id="gameModalTitle">Adicionar Jogo</h3>
+      <p class="modal-sub">Preencha os dados do jogo. Horas e capa são opcionais.</p>
+      <input type="hidden" id="editGameId">
+      <div class="field">
+        <label>Nome do jogo</label>
+        <input type="text" id="gameTitleInput" placeholder="Ex: Hollow Knight">
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="gameStatusInput">
+          <option value="Não iniciado">Não iniciado (Backlog)</option>
+          <option value="Em progresso">Em progresso</option>
+          <option value="Finalizado">Finalizado</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Horas jogadas</label>
+          <input type="number" step="0.1" min="0" id="gamePlayedInput" placeholder="Ex: 8.5">
+        </div>
+        <div class="field">
+          <label>Estimativa (zerar)</label>
+          <input type="number" step="0.1" min="0" id="gameHltbInput" placeholder="Ex: 20">
+        </div>
+      </div>
+      <div class="field">
+        <label>URL da capa (opcional)</label>
+        <input type="url" id="gameCoverInput" placeholder="https://...">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="deleteGameBtn" style="display:none; flex:0.6;" onclick="deleteCurrentGame()">Excluir</button>
+        <button class="btn" onclick="closeGameModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveGameFromModal()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Importar Tempos JSON -->
+  <div class="modal-backdrop" id="timesModalBackdrop" onclick="if(event.target===this) closeTimesModal()">
+    <div class="modal">
+      <h3>Importar tempos (JSON)</h3>
+      <p class="modal-sub">Cole no formato {"Nome do Jogo": 14.5, "Outro": 30}</p>
+      <div class="field">
+        <textarea id="timesJsonInput" rows="5" placeholder='{"Hades": 22, "Celeste": 8.5}'></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeTimesModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="applyTimesJson()">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'zerafila_games_v1';
+    const COLLAPSED_KEY = 'zerafila_collapsed_v1';
+
+    let games = [];
+    let currentFilter = 'all';
+    let currentView = 'catalog';
+    let collapsedSections = {};
+    let toastTimer = null;
+
+    const OVERTIME_JOKES = [
+      "Passou de 20%... tá platinando ou se perdeu?",
+      "Modo turista ativado: foi ver cada pedra do mapa.",
+      "Já dava pra ter zerado 2x!",
+      "Você adotou o jogo como segunda casa?",
+      "A história principal mandou abraço."
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) games = JSON.parse(raw);
+      } catch (e) { games = []; }
+      try {
+        const c = sessionStorage.getItem(COLLAPSED_KEY);
+        if (c) collapsedSections = JSON.parse(c);
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
+      } catch (e) {
+        showToast('Erro ao salvar no navegador.');
+      }
+    }
+
+    function normalizeTitle(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getOvertimeJoke(g) {
+      if (!g.hltbHours || !g.psn || g.psn.hours == null) return null;
+      if (g.psn.hours < g.hltbHours * 1.2) return null;
+      let hash = 0;
+      const key = String(g.id || g.title || "");
+      for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+      const pctOver = Math.round(((g.psn.hours / g.hltbHours) - 1) * 100);
+      return "+" + pctOver + "% do tempo: " + OVERTIME_JOKES[hash % OVERTIME_JOKES.length];
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.innerText = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+
+    function switchView(view) {
+      currentView = view;
+      toggleDrawer(false);
+      applyViewState();
+    }
+
+    function applyViewState() {
+      const isSuggest = currentView === 'suggestions';
+      document.body.classList.toggle('suggest-mode', isSuggest);
+      document.getElementById('viewCatalog').style.display = isSuggest ? 'none' : 'block';
+      document.getElementById('viewSuggestions').style.display = isSuggest ? 'block' : 'none';
+      document.getElementById('navCatalog').classList.toggle('active', !isSuggest);
+      document.getElementById('navSuggest').classList.toggle('active', isSuggest);
+      document.getElementById('pageTitle').innerText = isSuggest ? 'Próxima Sugestão' : 'ZeraFila';
+      document.getElementById('pageSub').innerText = isSuggest ? 'Escolha pela sua vibe de hoje' : 'Seu backlog de jogos sem estresse';
+      if (isSuggest) renderSuggestions();
+      else renderCatalog();
+    }
+
+    function setFilter(filter, el) {
+      currentFilter = filter;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      renderCatalog();
+    }
+
+    function toggleSection(key) {
+      collapsedSections[key] = !collapsedSections[key];
+      try { sessionStorage.setItem(COLLAPSED_KEY, JSON.stringify(collapsedSections)); } catch (e) {}
+      const block = document.querySelector('.section-block[data-sec="' + key + '"]');
+      if (block) block.classList.toggle('collapsed', !!collapsedSections[key]);
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      const pad = n => n.toString().padStart(2, '0');
+      return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+    }
+
+    function badgeClass(status) {
+      if (status === 'Em progresso') return 'b-prog';
+      if (status === 'Finalizado') return 'b-done';
+      return 'b-todo';
+    }
+
+    function isDone(g) { return !!(g.checked || g.status === 'Finalizado'); }
+
+    function isOlderThan3Months(isoString) {
+      if (!isoString) return false;
+      const playedDate = new Date(isoString).getTime();
+      if (isNaN(playedDate)) return false;
+      return (Date.now() - playedDate) > (90 * 24 * 60 * 60 * 1000);
+    }
+
+    // Ações otimistas
+    function toggleLocal(id) {
+      const g = games.find(x => x.id === id);
+      if (!g) return;
+      if (!g.checked) {
+        g.prevStatus = (g.status !== 'Finalizado') ? g.status : 'Não iniciado';
+        g.checked = true;
+        g.checkedAt = new Date().toISOString();
+        g.status = 'Finalizado';
+      } else {
+        g.checked = false;
+        g.checkedAt = null;
+        g.status = g.prevStatus || 'Não iniciado';
+      }
+      saveState();
+      renderCatalog();
+    }
+
+    function moveToBacklogLocal(id) {
+      const g = games.find(x => x.id === id);
+      if (!g) return;
+      g.status = 'Não iniciado';
+      g.prevStatus = 'Não iniciado';
+      g.checked = false;
+      g.checkedAt = null;
+      saveState();
+      showToast('"' + g.title + '" voltou para o Backlog');
+      renderCatalog();
+    }
+
+    function startGameLocal(id) {
+      const idx = games.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const [g] = games.splice(idx, 1);
+      g.status = 'Em progresso';
+      g.prevStatus = 'Em progresso';
+      g.checked = false;
+      g.checkedAt = null;
+      g.order = 0;
+      games.forEach((item, i) => { item.order = i + 1; });
+      games.unshift(g);
+      saveState();
+      showToast('"' + g.title + '" foi para Em progresso');
+      renderSuggestions();
+    }
+
+    // Modal Adicionar / Editar
+    function openGameModal(id = null) {
+      const g = id ? games.find(x => x.id === id) : null;
+      document.getElementById('editGameId').value = g ? g.id : '';
+      document.getElementById('gameModalTitle').innerText = g ? 'Editar Jogo' : 'Adicionar Jogo';
+      document.getElementById('gameTitleInput').value = g ? g.title : '';
+      document.getElementById('gameStatusInput').value = g ? g.status : 'Não iniciado';
+      document.getElementById('gamePlayedInput').value = (g && g.psn && g.psn.hours != null) ? g.psn.hours : '';
+      document.getElementById('gameHltbInput').value = (g && g.hltbHours != null) ? g.hltbHours : '';
+      document.getElementById('gameCoverInput').value = (g && g.cover) ? g.cover : '';
+      document.getElementById('deleteGameBtn').style.display = g ? 'inline-block' : 'none';
+      document.getElementById('gameModalBackdrop').classList.add('open');
+    }
+
+    function closeGameModal() {
+      document.getElementById('gameModalBackdrop').classList.remove('open');
+    }
+
+    function saveGameFromModal() {
+      const id = document.getElementById('editGameId').value;
+      const title = document.getElementById('gameTitleInput').value.trim();
+      if (!title) {
+        showToast('Digite o nome do jogo.');
+        return;
+      }
+      const status = document.getElementById('gameStatusInput').value;
+      const playedRaw = document.getElementById('gamePlayedInput').value;
+      const hltbRaw = document.getElementById('gameHltbInput').value;
+      const cover = document.getElementById('gameCoverInput').value.trim() || null;
+
+      const playedHours = playedRaw !== '' ? Math.round(parseFloat(playedRaw) * 10) / 10 : null;
+      const hltbHours = hltbRaw !== '' ? Math.round(parseFloat(hltbRaw) * 10) / 10 : null;
+
+      if (id) {
+        const g = games.find(x => x.id === id);
+        if (g) {
+          g.title = title;
+          g.status = status;
+          g.checked = status === 'Finalizado';
+          if (g.checked && !g.checkedAt) g.checkedAt = new Date().toISOString();
+          if (!g.checked) g.checkedAt = null;
+          g.hltbHours = (!isNaN(hltbHours) && hltbHours > 0) ? hltbHours : null;
+          g.cover = cover;
+          g.psn = g.psn || {};
+          g.psn.hours = (!isNaN(playedHours) && playedHours >= 0) ? playedHours : null;
+          g.psn.lastPlayed = new Date().toISOString();
+        }
+        showToast('Jogo atualizado.');
+      } else {
+        games.push({
+          id: Date.now().toString(),
+          title,
+          status,
+          prevStatus: status === 'Finalizado' ? 'Não iniciado' : status,
+          checked: status === 'Finalizado',
+          checkedAt: status === 'Finalizado' ? new Date().toISOString() : null,
+          hltbHours: (!isNaN(hltbHours) && hltbHours > 0) ? hltbHours : null,
+          cover,
+          order: games.length,
+          psn: playedHours !== null ? { hours: playedHours, lastPlayed: new Date().toISOString() } : null
+        });
+        showToast('Jogo adicionado ao ZeraFila.');
+      }
+
+      saveState();
+      closeGameModal();
+      applyViewState();
+    }
+
+    function deleteCurrentGame() {
+      const id = document.getElementById('editGameId').value;
+      const g = games.find(x => x.id === id);
+      if (!g) return;
+      if (!confirm('Excluir "' + g.title + '" do seu backlog?')) return;
+      games = games.filter(x => x.id !== id);
+      saveState();
+      closeGameModal();
+      showToast('Jogo removido.');
+      applyViewState();
+    }
+
+    // Importar tempos em lote
+    function openImportTimesModal() {
+      document.getElementById('timesJsonInput').value = '';
+      document.getElementById('timesModalBackdrop').classList.add('open');
+    }
+    function closeTimesModal() {
+      document.getElementById('timesModalBackdrop').classList.remove('open');
+    }
+    function applyTimesJson() {
+      const raw = document.getElementById('timesJsonInput').value.trim();
+      if (!raw) return;
+      let data;
+      try { data = JSON.parse(raw); } catch (e) { showToast('JSON inválido.'); return; }
+      const timeMap = new Map();
+      for (const [title, hours] of Object.entries(data)) {
+        const val = parseFloat(String(hours).replace(",", "."));
+        if (!isNaN(val) && val > 0) timeMap.set(normalizeTitle(title), Math.round(val * 10) / 10);
+      }
+      let updated = 0;
+      for (const g of games) {
+        const key = normalizeTitle(g.title);
+        if (timeMap.has(key)) { g.hltbHours = timeMap.get(key); updated++; }
+        else {
+          for (const [tKey, val] of timeMap.entries()) {
+            if (key.includes(tKey) || tKey.includes(key)) { g.hltbHours = val; updated++; break; }
+          }
+        }
+      }
+      saveState();
+      closeTimesModal();
+      showToast(updated + ' jogo(s) atualizado(s).');
+      applyViewState();
+    }
+
+    // Backup HTML Seguro
+    function exportBackupHtml() {
+      const payload = {
+        app: "ZeraFila",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        games: games
+      };
+      const safeJson = JSON.stringify(payload, null, 2).replace(/</g, "\\u003c");
+      const doneCount = games.filter(isDone).length;
+      const totalHours = Math.round(games.reduce((acc, g) => acc + (g.psn && g.psn.hours ? g.psn.hours : 0), 0) * 10) / 10;
+
+      const rows = games.map(g => {
+        const psnH = (g.psn && g.psn.hours != null) ? g.psn.hours + 'h' : '—';
+        const est = g.hltbHours != null ? '~' + g.hltbHours + 'h' : '—';
+        return '<tr><td><strong>' + escapeHtml(g.title) + '</strong></td><td>' + escapeHtml(g.status) + '</td><td>' + psnH + '</td><td>' + est + '</td></tr>';
+      }).join('\n');
+
+      const html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Backup ZeraFila</title>' +
+        '<style>body{margin:0;padding:28px 16px;background:#09090B;color:#FAFAFA;font-family:-apple-system,sans-serif}.wrap{max-width:780px;margin:0 auto}table{width:100%;border-collapse:collapse;background:#121215;border-radius:12px;overflow:hidden;margin-top:16px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px}th{background:#18181B;color:#A1A1AA;font-size:11px;text-transform:uppercase}</style>' +
+        '</head><body><div class="wrap"><h1>ZeraFila — Backup</h1><p style="color:#A1A1AA">' + games.length + ' jogos • ' + doneCount + ' zerados • ' + totalHours + 'h jogadas</p>' +
+        '<table><thead><tr><th>Jogo</th><th>Status</th><th>Jogadas</th><th>Estimativa</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<script id="backlog-backup-data" type="application/json">' + safeJson + '<\/script></body></html>';
+
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      a.href = url;
+      a.download = 'ZeraFila_Backup_' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup HTML exportado.');
+    }
+
+    function triggerImportBackup() {
+      document.getElementById('backupFileInput').click();
+    }
+
+    function handleImportBackupFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const content = String(e.target.result || '');
+        const match = content.match(/<script\s+id="backlog-backup-data"\s+type="application\/json">([\s\S]*?)<\/script>/);
+        if (!match) { showToast('Arquivo de backup inválido.'); return; }
+        let parsed;
+        try { parsed = JSON.parse(match[1]); } catch (err) { showToast('Dados corrompidos no backup.'); return; }
+        const imported = Array.isArray(parsed.games) ? parsed.games : [];
+        if (imported.length === 0) { showToast('Backup vazio.'); return; }
+
+        const replace = confirm('Importar ' + imported.length + ' jogo(s).\nOK = Mesclar com os atuais\nCancelar = Substituir tudo?');
+        if (replace) {
+          const existing = new Set(games.map(g => normalizeTitle(g.title)));
+          let added = 0;
+          imported.forEach(g => {
+            const key = normalizeTitle(g.title);
+            if (!existing.has(key)) {
+              games.push({ ...g, id: g.id || (Date.now() + Math.random()).toString(), order: games.length });
+              existing.add(key);
+              added++;
+            }
+          });
+          showToast(added + ' jogo(s) mesclado(s).');
+        } else {
+          games = imported;
+          showToast(imported.length + ' jogo(s) restaurado(s).');
+        }
+        saveState();
+        applyViewState();
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function createCardElement(g, allowSwipeBacklog = false) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.id = g.id;
+
+      const coverHtml = g.cover ? '<img class="cover" src="' + escapeHtml(g.cover) + '" onerror="this.style.display=\'none\'" />' : '<div class="cover">🎮</div>';
+      const dateHtml = (g.checked && g.checkedAt) ? '<span class="date">' + formatDate(g.checkedAt) + '</span>' : '';
+
+      const chips = [];
+      if (g.psn && g.psn.hours != null) chips.push('<span class="psn-chip">⏱ ' + g.psn.hours + 'h</span>');
+      if (g.hltbHours != null) chips.push('<span class="hltb-chip" onclick="event.stopPropagation(); openGameModal(\'' + g.id + '\')">⏳ ~' + g.hltbHours + 'h</span>');
+      else chips.push('<span class="add-hours-chip" onclick="event.stopPropagation(); openGameModal(\'' + g.id + '\')">+ Horas</span>');
+
+      const joke = getOvertimeJoke(g);
+      const jokeHtml = joke ? '<div class="overtime-joke">' + escapeHtml(joke) + '</div>' : '';
+      const extraMeta = chips.length > 0 ? '<div class="psn-meta">' + chips.join('') + '</div>' : '';
+
+      card.innerHTML =
+        '<div class="drag-handle" title="Arrastar">≡</div>' +
+        coverHtml +
+        '<div class="info" onclick="openGameModal(\'' + g.id + '\')">' +
+          '<div class="title ' + (isDone(g) ? 'done' : '') + '">' + escapeHtml(g.title) + '</div>' +
+          '<div class="meta">' +
+            '<span class="badge ' + badgeClass(g.status) + '"><span class="dot"></span>' + escapeHtml(g.status) + '</span>' +
+            dateHtml +
+          '</div>' +
+          extraMeta +
+          jokeHtml +
+        '</div>' +
+        '<div class="actions">' +
+          '<button class="check-btn ' + (isDone(g) ? 'checked' : '') + '" onclick="toggleLocal(\'' + g.id + '\')">✓</button>' +
+        '</div>';
+
+      if (allowSwipeBacklog) {
+        let sx = 0, sy = 0, dx = 0, swiping = false, lockAxis = null;
+        card.addEventListener('touchstart', (e) => {
+          if (e.target.closest('.drag-handle') || e.target.closest('.check-btn') || e.target.closest('.hltb-chip') || e.target.closest('.add-hours-chip')) return;
+          sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; swiping = true; lockAxis = null;
+        }, { passive: true });
+        card.addEventListener('touchmove', (e) => {
+          if (!swiping) return;
+          const mx = e.touches[0].clientX - sx;
+          const my = e.touches[0].clientY - sy;
+          if (!lockAxis && (Math.abs(mx) > 10 || Math.abs(my) > 10)) lockAxis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+          if (lockAxis === 'x') {
+            e.preventDefault();
+            dx = mx;
+            card.classList.add('swiping');
+            card.style.transform = 'translateX(' + dx + 'px)';
+            card.classList.toggle('swipe-ready', Math.abs(dx) >= 85);
+          }
+        }, { passive: false });
+        const endSwipe = () => {
+          if (!swiping) return;
+          swiping = false;
+          card.classList.remove('swiping', 'swipe-ready');
+          if (lockAxis === 'x' && Math.abs(dx) >= 85) {
+            const dir = dx > 0 ? 1 : -1;
+            card.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
+            card.style.transform = 'translateX(' + (dir * 260) + 'px)';
+            card.style.opacity = '0';
+            setTimeout(() => moveToBacklogLocal(g.id), 180);
+          } else card.style.transform = '';
+          dx = 0; lockAxis = null;
+        };
+        card.addEventListener('touchend', endSwipe);
+        card.addEventListener('touchcancel', endSwipe);
+      }
+
+      return card;
+    }
+
+    function attachDragAndDrop(listEl) {
+      let draggingCard = null, startY = 0;
+      listEl.addEventListener('touchstart', (e) => {
+        const handle = e.target.closest('.drag-handle');
+        if (!handle) return;
+        draggingCard = handle.closest('.card');
+        if (!draggingCard) return;
+        startY = e.touches[0].clientY;
+        draggingCard.classList.add('dragging');
+        e.preventDefault();
+      }, { passive: false });
+      listEl.addEventListener('touchmove', (e) => {
+        if (!draggingCard) return;
+        e.preventDefault();
+        const currentY = e.touches[0].clientY;
+        draggingCard.style.transform = 'translateY(' + (currentY - startY) + 'px) scale(1.02)';
+        const siblings = [...listEl.querySelectorAll('.card:not(.dragging)')];
+        for (const sib of siblings) {
+          const rect = sib.getBoundingClientRect();
+          const midY = rect.top + rect.height / 2;
+          if (currentY < midY && sib.compareDocumentPosition(draggingCard) & Node.DOCUMENT_POSITION_FOLLOWING) {
+            listEl.insertBefore(draggingCard, sib); startY = currentY; draggingCard.style.transform = 'scale(1.02)'; break;
+          } else if (currentY > midY && draggingCard.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_FOLLOWING) {
+            listEl.insertBefore(draggingCard, sib.nextSibling); startY = currentY; draggingCard.style.transform = 'scale(1.02)'; break;
+          }
+        }
+      }, { passive: false });
+      const finish = () => {
+        if (!draggingCard) return;
+        draggingCard.classList.remove('dragging'); draggingCard.style.transform = ''; draggingCard = null;
+        const orderedIds = [...document.querySelectorAll('#sectionsContainer .card')].map(c => c.dataset.id);
+        const remainingIds = games.map(g => g.id).filter(id => !orderedIds.includes(id));
+        const finalOrder = [...orderedIds, ...remainingIds];
+        const map = new Map(games.map(g => [g.id, g]));
+        games = finalOrder.map((id, idx) => { const item = map.get(id); if (item) item.order = idx; return item; }).filter(Boolean);
+        saveState();
+      };
+      listEl.addEventListener('touchend', finish);
+      listEl.addEventListener('touchcancel', finish);
+    }
+
+    function buildCollapsibleSection(key, title, list, emptyMsg, extraClass = '', allowSwipe = false) {
+      const block = document.createElement('div');
+      block.className = 'section-block ' + extraClass + (collapsedSections[key] ? ' collapsed' : '');
+      block.dataset.sec = key;
+
+      const btn = document.createElement('button');
+      btn.className = 'section-toggle'; btn.type = 'button';
+      btn.onclick = () => toggleSection(key);
+      btn.innerHTML =
+        '<div class="section-toggle-left"><span class="section-title">' + title + '</span><span class="section-count">' + list.length + '</span></div>' +
+        '<span class="section-chevron">▾</span>';
+      block.appendChild(btn);
+
+      if (allowSwipe && list.length > 0) {
+        const hint = document.createElement('div');
+        hint.className = 'swipe-hint';
+        hint.innerText = '↔ Arraste para o lado para voltar ao Backlog';
+        block.appendChild(hint);
+      }
+
+      const listEl = document.createElement('div');
+      listEl.className = 'list';
+      if (list.length === 0) listEl.innerHTML = '<div class="empty">' + emptyMsg + '</div>';
+      else list.forEach(g => listEl.appendChild(createCardElement(g, allowSwipe)));
+      attachDragAndDrop(listEl);
+      block.appendChild(listEl);
+      return block;
+    }
+
+    function renderCatalog() {
+      const total = games.length;
+      const doneGames = games.filter(g => isDone(g));
+      const inProgGames = games.filter(g => !isDone(g) && g.status === 'Em progresso');
+      const backlogGames = games.filter(g => !isDone(g) && g.status !== 'Em progresso');
+      const totalHrs = Math.round(games.reduce((acc, g) => acc + (g.psn && g.psn.hours ? g.psn.hours : 0), 0) * 10) / 10;
+      const pct = total > 0 ? Math.round((doneGames.length / total) * 100) : 0;
+
+      document.getElementById('pctText').innerText = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('countDone').innerText = doneGames.length;
+      document.getElementById('countPending').innerText = inProgGames.length + backlogGames.length;
+      document.getElementById('totalHours').innerText = totalHrs + 'h';
+
+      const container = document.getElementById('sectionsContainer');
+      container.innerHTML = '';
+
+      if (currentFilter === 'all') {
+        container.appendChild(buildCollapsibleSection('prog', 'Em progresso', inProgGames, 'Nenhum jogo em progresso agora.', 'sec-prog', true));
+        container.appendChild(buildCollapsibleSection('backlog', 'Backlog', backlogGames, 'Seu backlog está vazio! Clique em + Jogo para começar.', 'sec-backlog', false));
+        container.appendChild(buildCollapsibleSection('done', 'Concluídos', doneGames, 'Nenhum jogo finalizado ainda.', 'sec-done', false));
+      } else {
+        const allowSwipe = currentFilter === 'Em progresso';
+        const filtered = games.filter(g => currentFilter === 'Finalizado' ? isDone(g) : (!isDone(g) && g.status === currentFilter));
+        const fList = document.createElement('div');
+        fList.className = 'list';
+        if (filtered.length === 0) fList.innerHTML = '<div class="empty">Nenhum jogo nesta categoria.</div>';
+        else filtered.forEach(g => fList.appendChild(createCardElement(g, allowSwipe)));
+        attachDragAndDrop(fList);
+        container.appendChild(fList);
+      }
+    }
+
+    function renderVibeSection(title, subtitle, items, cardClass, emptyMsg, isAlmost) {
+      const sec = document.createElement('div');
+      sec.className = 'vibe-section';
+      sec.innerHTML =
+        '<div class="vibe-header"><div class="vibe-title-wrap"><span class="vibe-title">' + title + '</span><span class="vibe-count">' + items.length + '</span></div>' +
+        '<span class="vibe-sub">' + subtitle + '</span></div>';
+
+      if (items.length === 0) {
+        const em = document.createElement('div');
+        em.className = 'vibe-empty'; em.innerText = emptyMsg; sec.appendChild(em); return sec;
+      }
+
+      const carousel = document.createElement('div');
+      carousel.className = 'hero-carousel';
+      items.forEach(item => {
+        const g = item.game;
+        const card = document.createElement('div');
+        card.className = 'hero-card ' + cardClass;
+        const coverHtml = g.cover ? '<img class="hero-cover" src="' + escapeHtml(g.cover) + '" />' : '<div class="hero-cover">🎮</div>';
+        const barHtml = isAlmost ? '<div class="mini-bar-wrap"><div class="mini-bar-fill" style="width:' + Math.min(100, item.pct) + '%"></div></div>' : '';
+        const joke = getOvertimeJoke(g);
+        const jokeHtml = joke ? '<div class="overtime-joke">' + escapeHtml(joke) + '</div>' : '';
+        const btnLabel = g.status === 'Em progresso' ? 'Continuar' : 'Começar';
+
+        card.innerHTML =
+          '<div class="hero-top">' + coverHtml +
+            '<div class="hero-info"><div class="hero-title">' + escapeHtml(g.title) + '</div><div class="hero-meta">' + item.metaText + '</div></div>' +
+          '</div>' + barHtml + jokeHtml +
+          '<div class="hero-footer"><span class="hero-pill">' + item.pillText + '</span><button class="hero-btn" onclick="startGameLocal(\'' + g.id + '\')">' + btnLabel + '</button></div>';
+        carousel.appendChild(card);
+      });
+      sec.appendChild(carousel);
+      return sec;
+    }
+
+    function renderSuggestions() {
+      const container = document.getElementById('suggestionsContent');
+      container.innerHTML = '';
+      const pending = games.filter(g => !isDone(g) && g.hltbHours > 0);
+      const shouldRestart = (g) => {
+        const hrs = (g.psn && g.psn.hours != null) ? g.psn.hours : 0;
+        if (hrs < 5) return true;
+        if (g.psn && g.psn.lastPlayed && isOlderThan3Months(g.psn.lastPlayed)) return true;
+        return false;
+      };
+      const almostList = pending.filter(g => !shouldRestart(g)).map(g => {
+        const played = g.psn.hours; const total = g.hltbHours;
+        const remaining = Math.max(0, Math.round((total - played) * 10) / 10);
+        const pct = Math.min(100, Math.round((played / total) * 100));
+        return { game: g, remaining, pct, metaText: played + 'h de ~' + total + 'h', pillText: remaining === 0 ? 'Na reta final!' : 'Faltam ~' + remaining + 'h' };
+      }).sort((a, b) => a.remaining - b.remaining);
+
+      const buildStartItem = (g, defaultPill) => {
+        const stale = g.psn && g.psn.lastPlayed && isOlderThan3Months(g.psn.lastPlayed);
+        const lowHrs = g.psn && g.psn.hours > 0 && g.psn.hours < 5;
+        let metaText = 'Estimativa ~' + g.hltbHours + 'h';
+        if (stale) metaText += ' • parado 3m+';
+        else if (lowHrs) metaText += ' • ' + g.psn.hours + 'h jogadas';
+        return { game: g, metaText, pillText: stale ? 'Recomeçar' : defaultPill };
+      };
+
+      const unstarted = pending.filter(g => shouldRestart(g));
+      container.appendChild(renderVibeSection('Falta pouco pra zerar', 'em andamento', almostList, 'vibe-almost', 'Nenhum jogo com 5h+ jogadas ainda.', true));
+      container.appendChild(renderVibeSection('Começar do Zero — Curto', 'até 15h', unstarted.filter(g => g.hltbHours <= 15).sort((a, b) => a.hltbHours - b.hltbHours).map(g => buildStartItem(g, 'Tiro curto')), 'vibe-short', 'Nenhum jogo curto encontrado.', false));
+      container.appendChild(renderVibeSection('Começar do Zero — Médio', '15h a 30h', unstarted.filter(g => g.hltbHours > 15 && g.hltbHours <= 30).sort((a, b) => a.hltbHours - b.hltbHours).map(g => buildStartItem(g, 'Equilibrado')), 'vibe-med', 'Nenhum jogo médio encontrado.', false));
+      container.appendChild(renderVibeSection('Começar do Zero — Longo', '30h+', unstarted.filter(g => g.hltbHours > 30).sort((a, b) => b.hltbHours - a.hltbHours).map(g => buildStartItem(g, 'Épico')), 'vibe-long', 'Nenhum jogo longo encontrado.', false));
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    loadState();
+    applyViewState();
+  </script>
+</body>
+</html>

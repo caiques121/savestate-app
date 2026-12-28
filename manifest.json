@@ -1,0 +1,18 @@
+{
+  "name": "ZeraFila — Backlog de Jogos",
+  "short_name": "ZeraFila",
+  "description": "Organize seu backlog de jogos, acompanhe horas e decida o que jogar agora.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
