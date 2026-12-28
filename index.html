@@ -96,6 +96,8 @@
       background: rgba(139, 92, 246, 0.14);
       border-color: rgba(139, 92, 246, 0.30); color: #FAFAFA;
     }
+    .nav-item.danger { color: #FCA5A5; }
+    .nav-item.danger:active { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.28); }
     .nav-item .ico { font-size: 16px; width: 22px; text-align: center; }
 
     .drawer-footer { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid var(--border); font-size: 11px; color: var(--dim); line-height: 1.4; }
@@ -335,8 +337,18 @@
       border-radius: 18px; padding: 20px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
     }
+    .modal.modal-danger { border-color: rgba(239, 68, 68, 0.38); }
     .modal h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
-    .modal p.modal-sub { margin: 0 0 16px; font-size: 12px; color: var(--muted); }
+    .modal p.modal-sub { margin: 0 0 16px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .danger-list {
+      margin: 0 0 14px; padding-left: 18px;
+      font-size: 12px; color: #D4D4D8; line-height: 1.6;
+    }
+    .danger-tip {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px;
+      font-size: 11px; color: var(--muted); line-height: 1.4; margin-bottom: 4px;
+    }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.04em; }
     .field input, .field select, .field textarea {
@@ -354,6 +366,7 @@
     }
     .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
     .btn-danger { background: var(--red-soft); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-danger-solid { background: #DC2626; color: #FFFFFF; border-color: #DC2626; }
 
     /* Toast */
     .toast {
@@ -403,6 +416,11 @@
       <span class="ico">📥</span> Importar backup (HTML)
     </button>
     <input type="file" id="backupFileInput" accept=".html,.htm,text/html" style="display:none" onchange="handleImportBackupFile(event)">
+
+    <div class="nav-label" style="color:#EF4444; margin-top:16px;">Zona de perigo</div>
+    <button class="nav-item danger" onclick="toggleDrawer(false); openResetModal()">
+      <span class="ico">🗑️</span> Limpar tudo
+    </button>
 
     <div class="drawer-footer">
       Seus dados ficam salvos localmente neste aparelho. Use o Backup HTML para transferir entre dispositivos.
@@ -541,6 +559,27 @@
       <div class="modal-actions">
         <button class="btn" onclick="closePsnModal()">Cancelar</button>
         <button class="btn btn-primary" id="psnSyncBtn" onclick="syncPsnNow()">Sincronizar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Limpar Tudo -->
+  <div class="modal-backdrop" id="resetModalBackdrop" onclick="if(event.target===this) closeResetModal()">
+    <div class="modal modal-danger">
+      <h3 style="color:#FCA5A5;">⚠️ Limpar todos os dados?</h3>
+      <p class="modal-sub">Tem certeza? Esta ação é <strong>irreversível</strong> e vai reiniciar o ZeraFila completamente do zero, como se fosse o seu primeiro acesso.</p>
+      <ul class="danger-list">
+        <li>Todos os jogos cadastrados (Em progresso, Backlog e Concluídos) serão apagados.</li>
+        <li>Horas jogadas, estimativas, ordem da fila e datas de conclusão serão perdidas.</li>
+        <li>Seu token NPSSO salvo localmente neste aparelho também será removido.</li>
+        <li>Caches offline do app neste navegador serão limpos antes de recarregar.</li>
+      </ul>
+      <div class="danger-tip">
+        💡 Se quiser guardar sua lista antes de reiniciar, cancele e use <strong>Exportar backup (HTML)</strong> no menu lateral.
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeResetModal()">Cancelar</button>
+        <button class="btn btn-danger-solid" id="confirmResetBtn" onclick="confirmResetAll()">Sim, limpar tudo</button>
       </div>
     </div>
   </div>
@@ -805,6 +844,35 @@
       closeGameModal();
       showToast('Jogo removido.');
       applyViewState();
+    }
+
+    // Modal Limpar Tudo (reset completo)
+    function openResetModal() {
+      document.getElementById('resetModalBackdrop').classList.add('open');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModalBackdrop').classList.remove('open');
+    }
+
+    async function confirmResetAll() {
+      const btn = document.getElementById('confirmResetBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Limpando...';
+      }
+
+      try { localStorage.clear(); } catch (e) {}
+      try { sessionStorage.clear(); } catch (e) {}
+
+      if ('caches' in window) {
+        try {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        } catch (e) {}
+      }
+
+      window.location.reload();
     }
 
     // Importar tempos em lote
