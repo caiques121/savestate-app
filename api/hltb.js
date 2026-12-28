@@ -17,7 +17,7 @@ export default async function handler(req, res) {
       .replace(/\s+/g, ' ')
       .trim();
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   // MODO LOTE: POST { titles: ["Jogo 1", "Jogo 2", ...] }
   if (req.method === 'POST' && Array.isArray(req.body?.titles)) {
@@ -51,8 +51,8 @@ ${rawList.map((t) => `- ${t}`).join('\n')}`;
       if (!resp.ok) {
         const errText = await resp.text();
         return res.status(502).json({
-          error: 'Erro ao consultar a Gemini API.',
-          details: `HTTP ${resp.status}: ${errText}`
+          error: `Erro Gemini (HTTP ${resp.status}).`,
+          details: errText
         });
       }
 
@@ -121,8 +121,8 @@ ${rawList.map((t) => `- ${t}`).join('\n')}`;
     if (!resp.ok) {
       const errText = await resp.text();
       return res.status(502).json({
-        error: 'Erro ao consultar a Gemini API.',
-        details: `HTTP ${resp.status}: ${errText}`
+        error: `Erro Gemini (HTTP ${resp.status}).`,
+        details: errText
       });
     }
 
