@@ -78,7 +78,7 @@
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
       position: fixed; top: 0; left: 0; bottom: 0;
-      width: 284px; max-width: 84vw;
+      width: 280px; max-width: 84vw;
       background: #0F0F13; border-right: 1px solid var(--border);
       z-index: 950; padding: calc(env(safe-area-inset-top) + 28px) 16px 32px;
       display: flex; flex-direction: column; overflow-y: auto;
@@ -101,20 +101,14 @@
     }
     .nav-item {
       width: 100%; background: transparent; border: 1px solid transparent;
-      color: var(--muted); padding: 10px 12px; border-radius: 12px;
+      color: var(--muted); padding: 11px 12px; border-radius: 12px;
       font-size: 13px; font-weight: 600; display: flex; align-items: center;
-      justify-content: space-between; gap: 10px; cursor: pointer; text-align: left; margin-bottom: 4px;
+      gap: 10px; cursor: pointer; text-align: left; margin-bottom: 4px;
     }
-    .nav-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .nav-pill {
-      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-      background: rgba(255,255,255,0.06); color: var(--muted);
-    }
-    .nav-pill.ok { background: var(--green-soft); color: #6EE7B7; }
     .nav-item:active { background: rgba(255, 255, 255, 0.05); }
     .nav-item.danger { color: #FCA5A5; }
     .nav-item.danger:active { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.28); }
-    .nav-item .ico { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+    .nav-item .ico { font-size: 16px; width: 22px; text-align: center; }
 
     .drawer-footer { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid var(--border); font-size: 11px; color: var(--dim); line-height: 1.4; }
 
@@ -215,23 +209,17 @@
     .feature-card h4 { margin: 0 0 4px; font-size: 14px; font-weight: 800; }
     .feature-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
 
-    .platform-status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
-    .plat-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
-      display: flex; flex-direction: column; gap: 8px;
+    .home-psn-card {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.12), rgba(18, 18, 21, 0.96));
+      border: 1px solid rgba(59, 130, 246, 0.30); border-radius: 16px; padding: 18px; margin-top: 16px;
     }
-    .plat-head { display: flex; justify-content: space-between; align-items: center; }
-    .plat-name { font-size: 14px; font-weight: 800; }
-    .plat-pill { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-    .plat-pill.on { background: var(--green-soft); color: #6EE7B7; }
-    .plat-pill.off { background: rgba(255,255,255,0.06); color: var(--dim); }
-    .plat-meta { font-size: 11px; color: var(--muted); line-height: 1.4; }
-    .plat-actions { display: flex; gap: 6px; margin-top: auto; }
-    .plat-btn {
-      flex: 1; padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      border: 1px solid var(--border); background: var(--surface-hover); color: var(--text); cursor: pointer;
+    .home-psn-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: #93C5FD; }
+    .home-psn-card p { margin: 0 0 12px; font-size: 13px; color: #D4D4D8; line-height: 1.5; }
+    .home-link-btn {
+      display: inline-flex; align-items: center; gap: 6px; color: #C4B5FD; text-decoration: none;
+      font-size: 12px; font-weight: 700; background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.32); padding: 8px 12px; border-radius: 10px;
     }
-    .plat-btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
 
     .home-footer { text-align: center; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--dim); line-height: 1.5; }
 
@@ -249,16 +237,11 @@
     .kpi-val { font-size: 19px; font-weight: 800; line-height: 1.1; }
     .kpi-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--dim); text-align: center; }
 
-    /* Filters bar */
-    .filter-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; flex: 1; }
+    /* Tabs */
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 8px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; }
     .tab.active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 700; }
-    .plat-select {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 600; outline: none;
-    }
 
     /* Collapsible Sections */
     .section-block { margin-bottom: 16px; }
@@ -319,9 +302,6 @@
     .meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .psn-meta { display: flex; align-items: center; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
     .psn-chip { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #D4D4D8; }
-    .plat-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: rgba(59,130,246,0.14); color: #93C5FD; border: 1px solid rgba(59,130,246,0.28); }
-    .plat-badge.xbox { background: rgba(16,185,129,0.14); color: #6EE7B7; border-color: rgba(16,185,129,0.28); }
-    .plat-badge.nintendo { background: rgba(239,68,68,0.14); color: #FCA5A5; border-color: rgba(239,68,68,0.28); }
     .tag-chip { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #E4E4E7; }
     .hltb-chip { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background: var(--purple-soft); border: 1px solid rgba(139,92,246,0.30); color: #C4B5FD; cursor: pointer; }
     .add-hours-chip { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: rgba(139,92,246,0.14); border: 1px dashed rgba(139,92,246,0.55); color: #C4B5FD; cursor: pointer; }
@@ -409,6 +389,8 @@
     .modal.modal-danger { border-color: rgba(239, 68, 68, 0.38); }
     .modal h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
     .modal p.modal-sub { margin: 0 0 14px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .danger-list { margin: 0 0 14px; padding-left: 18px; font-size: 12px; color: #D4D4D8; line-height: 1.6; }
+    .danger-tip { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 11px; color: var(--muted); line-height: 1.4; margin-bottom: 4px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.04em; }
     .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border-radius: 10px; background: #09090B; border: 1px solid rgba(255,255,255,0.12); color: var(--text); font-size: 14px; font-family: inherit; outline: none; }
@@ -434,47 +416,36 @@
   <aside class="drawer" id="drawer">
     <div class="drawer-brand">
       <h2>SaveState</h2>
-      <p>Ferramentas, contas, backup e manutenção</p>
+      <p>Ferramentas, backup e manutenção</p>
     </div>
-
-    <div class="nav-label">Contas &amp; Sincronização</div>
-    <button class="nav-item" onclick="toggleDrawer(false); openPlatformModal('psn')">
-      <span class="nav-item-left"><span class="ico">🎮</span> PlayStation (PSN)</span>
-      <span class="nav-pill" id="pillPsn">Off</span>
-    </button>
-    <button class="nav-item" onclick="toggleDrawer(false); openPlatformModal('xbox')">
-      <span class="nav-item-left"><span class="ico">🟢</span> Xbox Live</span>
-      <span class="nav-pill" id="pillXbox">Off</span>
-    </button>
-    <button class="nav-item" onclick="toggleDrawer(false); openPlatformModal('nintendo')">
-      <span class="nav-item-left"><span class="ico">🔴</span> Nintendo</span>
-      <span class="nav-pill" id="pillNintendo">Off</span>
-    </button>
 
     <div class="nav-label">Ferramentas</div>
     <button class="nav-item" onclick="toggleDrawer(false); openHoursJsonModal()">
-      <span class="nav-item-left"><span class="ico">📋</span> Importar horas (JSON)</span>
+      <span class="ico">📋</span> Importar horas (JSON)
+    </button>
+    <button class="nav-item" onclick="toggleDrawer(false); openPsnModal()">
+      <span class="ico">🎮</span> Sincronizar PSN
     </button>
     <button class="nav-item" onclick="toggleDrawer(false); forceUpdateCovers()">
-      <span class="nav-item-left"><span class="ico">🖼️</span> Atualizar capas</span>
+      <span class="ico">🖼️</span> Atualizar capas
     </button>
 
     <div class="nav-label">Backup Seguro</div>
     <button class="nav-item" onclick="toggleDrawer(false); exportBackupHtml()">
-      <span class="nav-item-left"><span class="ico">💾</span> Exportar backup (HTML)</span>
+      <span class="ico">💾</span> Exportar backup (HTML)
     </button>
     <button class="nav-item" onclick="toggleDrawer(false); triggerImportBackup()">
-      <span class="nav-item-left"><span class="ico">📥</span> Importar backup (HTML)</span>
+      <span class="ico">📥</span> Importar backup (HTML)
     </button>
     <input type="file" id="backupFileInput" accept=".html,.htm,text/html" style="display:none" onchange="handleImportBackupFile(event)">
 
     <div class="nav-label" style="color:#EF4444; margin-top:16px;">Zona de perigo</div>
     <button class="nav-item danger" onclick="toggleDrawer(false); openResetModal()">
-      <span class="nav-item-left"><span class="ico">🗑️</span> Limpar tudo</span>
+      <span class="ico">🗑️</span> Limpar tudo
     </button>
 
     <div class="drawer-footer">
-      Dados locais em <code>localStorage</code>. Tokens/credenciais nunca entram no backup HTML.
+      Seus dados ficam salvos localmente neste aparelho. Use o Backup HTML para transferir entre dispositivos.
     </div>
   </aside>
 
@@ -493,11 +464,11 @@
   <nav class="top-nav" aria-label="Navegação principal">
     <button class="top-nav-btn active" data-nav="home" id="navHome" onclick="switchView('home')">
       <span class="top-nav-title">🏠 Home</span>
-      <span class="top-nav-desc">Contas e privacidade</span>
+      <span class="top-nav-desc">Sobre o app e privacidade</span>
     </button>
     <button class="top-nav-btn" data-nav="catalog" id="navCatalog" onclick="switchView('catalog')">
       <span class="top-nav-title">📚 Catálogo</span>
-      <span class="top-nav-desc">Backlog e filtros</span>
+      <span class="top-nav-desc">Organize seu backlog</span>
     </button>
     <button class="top-nav-btn" data-nav="suggestions" id="navSuggest" onclick="switchView('suggestions')">
       <span class="top-nav-title">✨ Sugestão</span>
@@ -515,23 +486,34 @@
       <div class="home-eyebrow">🎮 Menos lista, mais jogos zerados</div>
       <h2>O seu backlog de jogos, sem estresse.</h2>
       <p>
-        Dark mode, local-first e com sincronização unificada para <strong>PlayStation</strong>, <strong>Xbox</strong> e <strong>Nintendo</strong>, além de curadoria inteligente e tela exclusiva de <strong>Dropados</strong>.
+        Sem login, sem ruído social e sem rastreamento. Um app direto ao ponto em dark mode para você saber exatamente <strong>o que jogar agora</strong> e <strong>quantas horas faltam</strong> para fechar a campanha principal.
       </p>
       <div class="home-cta-row">
         <button class="cta-primary" onclick="switchView('catalog')">Abrir meu Catálogo →</button>
-        <button class="cta-secondary" onclick="switchView('dropped')">Ver Dropados</button>
+        <button class="cta-secondary" onclick="switchView('suggestions')">Ver Próxima Sugestão</button>
       </div>
     </section>
 
     <section class="home-privacy-card">
-      <h3>🛡️ Privacidade e Limitações de Navegador</h3>
+      <h3>🛡️ Privacidade e Segurança em primeiro lugar</h3>
       <p>
-        Tudo fica salvo em <code>localStorage</code>. <strong>PSN</strong> usa <code>/api/psn</code>. <strong>Xbox</strong> e <strong>Nintendo</strong> não permitem chamadas diretas de terceiros no browser por CORS/auth — o app suporta endpoint/proxy opcional (<code>/api/xbox</code>, <code>/api/nintendo</code>) com fallback de importação JSON estruturado. Tokens nunca entram no backup HTML.
+        <strong>Nenhuma informação sua é coletada ou enviada para bancos de dados externos.</strong> Seus jogos e dados ficam salvos exclusivamente no armazenamento local do seu aparelho (<code>localStorage</code>). Se conectar a PSN, o token NPSSO é usado apenas na consulta sem estado e jamais é salvo no servidor ou incluído no backup HTML.
       </p>
     </section>
 
-    <div class="home-section-title">Contas conectadas</div>
-    <div class="platform-status-grid" id="homePlatformGrid"></div>
+    <div class="home-section-title">Entenda os dois tempos no SaveState</div>
+    <div class="home-grid">
+      <div class="feature-card">
+        <div class="feature-ico">🎮</div>
+        <h4>Horas jogadas (PSN)</h4>
+        <p><strong>100% automático.</strong> Esse número vem exclusivamente da sua conta PlayStation ao sincronizar — nunca precisa (e nem pode) ser digitado manualmente.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ico">⏳</div>
+        <h4>Horas de Campanha do Jogo</h4>
+        <p><strong>Manual ou em lote via JSON.</strong> Adicione a quantidade de horas que o jogo leva pra ser fechado.</p>
+      </div>
+    </div>
 
     <div class="home-section-title">Recursos principais</div>
     <div class="home-grid">
@@ -547,8 +529,16 @@
       </div>
     </div>
 
+    <section class="home-psn-card">
+      <h3>🎮 Conectando com a PlayStation</h3>
+      <p>
+        Quer puxar automaticamente suas <strong>horas jogadas</strong> e capas da PSN? Você só precisa informar seu token temporário <strong>NPSSO</strong>.
+      </p>
+      <a class="home-link-btn" href="./guia.html">📖 Ler o Guia Completo e Segurança</a>
+    </section>
+
     <div class="home-footer">
-      <strong>SaveState</strong> — Local-first, sem rastreamento.<br>
+      <strong>SaveState</strong> — Feito para quem quer menos lista e mais jogos zerados.<br>
       Dica: pressione e segure um card no Catálogo para entrar na seleção múltipla.
     </div>
   </main>
@@ -567,25 +557,16 @@
         <div class="kpi"><div class="kpi-icon">✅</div><div class="kpi-val" id="countDone" style="color:#10B981;">0</div><div class="kpi-lbl">Zerados</div></div>
         <div class="kpi"><div class="kpi-icon">⏳</div><div class="kpi-val" id="countPending" style="color:#3B82F6;">0</div><div class="kpi-lbl">Faltam</div></div>
         <div class="kpi"><div class="kpi-icon">🛑</div><div class="kpi-val" id="countDropped" style="color:#EF4444;">0</div><div class="kpi-lbl">Dropados</div></div>
-        <div class="kpi"><div class="kpi-icon">🎮</div><div class="kpi-val" id="totalHours" style="color:#F59E0B;">0h</div><div class="kpi-lbl">Jogadas</div></div>
+        <div class="kpi"><div class="kpi-icon">🎮</div><div class="kpi-val" id="totalHours" style="color:#F59E0B;">0h</div><div class="kpi-lbl">Jogadas (PSN)</div></div>
       </div>
     </div>
 
-    <div class="filter-row">
-      <div class="tabs">
-        <button class="tab active" onclick="setFilter('all', this)">Todos</button>
-        <button class="tab" onclick="setFilter('Em progresso', this)">Em progresso</button>
-        <button class="tab" onclick="setFilter('Não iniciado', this)">Backlog</button>
-        <button class="tab" onclick="setFilter('Finalizado', this)">Concluídos</button>
-        <button class="tab" onclick="setFilter('Dropado', this)">Dropados</button>
-      </div>
-      <select class="plat-select" id="platformFilterSelect" onchange="setPlatformFilter(this.value)" aria-label="Filtrar por plataforma">
-        <option value="all">Todas plataformas</option>
-        <option value="psn">PlayStation</option>
-        <option value="xbox">Xbox</option>
-        <option value="nintendo">Nintendo</option>
-        <option value="manual">Manual / Outro</option>
-      </select>
+    <div class="tabs">
+      <button class="tab active" onclick="setFilter('all', this)">Todos</button>
+      <button class="tab" onclick="setFilter('Em progresso', this)">Em progresso</button>
+      <button class="tab" onclick="setFilter('Não iniciado', this)">Backlog</button>
+      <button class="tab" onclick="setFilter('Finalizado', this)">Concluídos</button>
+      <button class="tab" onclick="setFilter('Dropado', this)">Dropados</button>
     </div>
 
     <div id="sectionsContainer"></div>
@@ -596,7 +577,7 @@
     <div class="suggest-banner">
       <div class="eyebrow">Curadoria Inteligente</div>
       <h2>O que jogar agora?</h2>
-      <p>Compara horas jogadas sincronizadas com <strong>Horas de Campanha</strong>. Jogos dropados não entram na fila ativa.</p>
+      <p>Compara suas <strong>horas jogadas (PSN)</strong> com as <strong>Horas de Campanha do Jogo</strong>. Jogos dropados não entram na fila ativa.</p>
     </div>
     <div id="suggestionsContent"></div>
   </main>
@@ -608,15 +589,8 @@
       <h2>Jogos Dropados</h2>
       <p>Revise o motivo de cada abandono, edite a justificativa ou reative o jogo para <strong>Em progresso</strong> ou <strong>Backlog</strong>.</p>
     </div>
-    <div class="filter-row" style="margin-bottom:12px;">
-      <select class="plat-select" id="droppedPlatformFilter" onchange="renderDroppedView()" aria-label="Filtrar dropados por plataforma">
-        <option value="all">Todas plataformas</option>
-        <option value="psn">PlayStation</option>
-        <option value="xbox">Xbox</option>
-        <option value="nintendo">Nintendo</option>
-        <option value="manual">Manual / Outro</option>
-      </select>
-      <select class="plat-select" id="droppedSortSelect" onchange="renderDroppedView()" aria-label="Ordenar dropados">
+    <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+      <select class="tab" id="droppedSortSelect" onchange="renderDroppedView()" aria-label="Ordenar dropados">
         <option value="recent">Mais recentes</option>
         <option value="oldest">Mais antigos</option>
         <option value="title">Título (A–Z)</option>
@@ -638,9 +612,8 @@
       <button type="button" class="batch-btn" onclick="batchSetStatus('Em progresso')">▶ Em progresso</button>
       <button type="button" class="batch-btn" onclick="batchSetStatus('Não iniciado')">📋 Backlog</button>
       <button type="button" class="batch-btn" onclick="batchSetStatus('Finalizado')">✓ Concluído</button>
-      <button type="button" class="batch-btn" onclick="openBatchPlatformModal()">🎮 Plataforma</button>
       <button type="button" class="batch-btn" onclick="openBatchTagModal()">🏷️ Tag</button>
-      <button type="button" class="batch-btn" onclick="batchSyncCovers()">🖼️ Sync capas</button>
+      <button type="button" class="batch-btn" onclick="forceUpdateCovers()">🖼️ Sync capas PSN</button>
       <button type="button" class="batch-btn danger" onclick="batchDeleteGames()">🗑️ Excluir</button>
     </div>
     <div class="batch-note">Nota: marcar como <strong>Dropado</strong> não está disponível em lote porque exige motivo individual.</div>
@@ -650,26 +623,17 @@
   <div class="modal-backdrop" id="gameModalBackdrop" onclick="if(event.target===this) closeGameModal()">
     <div class="modal">
       <h3 id="gameModalTitle">Adicionar Jogo</h3>
-      <p class="modal-sub">Configure status, plataforma, tags e horas de campanha. As horas sincronizadas ficam preservadas.</p>
+      <p class="modal-sub">As <strong>horas jogadas</strong> vêm exclusivamente da sincronização PSN. Abaixo você informa o nome e as <strong>Horas de Campanha do Jogo</strong>.</p>
       <input type="hidden" id="editGameId">
 
-      <div class="psn-readonly-box" id="syncReadonlyBox" style="display:none;">
-        <span>🎮 Horas jogadas: <strong id="syncReadonlyVal">0h</strong></span>
-        <span style="font-size:10px; opacity:0.8;" id="syncReadonlyPlat">PSN</span>
+      <div class="psn-readonly-box" id="psnReadonlyBox" style="display:none;">
+        <span>🎮 Horas jogadas (PSN): <strong id="psnReadonlyVal">0h</strong></span>
+        <span style="font-size:10px; opacity:0.8;">Automático</span>
       </div>
 
       <div class="field">
         <label>Nome do jogo</label>
         <input type="text" id="gameTitleInput" placeholder="Ex: Elden Ring">
-      </div>
-      <div class="field">
-        <label>Plataforma</label>
-        <select id="gamePlatformInput">
-          <option value="psn">PlayStation (PSN)</option>
-          <option value="xbox">Xbox</option>
-          <option value="nintendo">Nintendo</option>
-          <option value="manual">Manual / Outro</option>
-        </select>
       </div>
       <div class="field">
         <label>Status</label>
@@ -691,7 +655,7 @@
       </div>
       <div class="field">
         <label>Horas de Campanha do Jogo (horas)</label>
-        <input type="number" step="0.5" min="0" id="gameCampaignHoursInput" placeholder="Ex: 55">
+        <input type="number" step="0.5" min="0" id="gameCampaignHoursInput" placeholder="Ex: 55 (história principal)">
         <div class="ai-helper-box">
           Exemplo: <em>"Quanto tempo tem a campanha principal de Elden Ring?"</em>
           <button type="button" class="ai-copy-btn" onclick="copyAiPromptForSingleGame()">📋 Copiar pergunta para IA</button>
@@ -727,50 +691,25 @@
     </div>
   </div>
 
-  <!-- Modal Sincronização Unificada (PSN / Xbox / Nintendo) -->
-  <div class="modal-backdrop" id="platformModalBackdrop" onclick="if(event.target===this) closePlatformModal()">
+  <!-- Modal Sincronizar PSN (original) -->
+  <div class="modal-backdrop" id="psnModalBackdrop" onclick="if(event.target===this) closePsnModal()">
     <div class="modal">
-      <h3 id="platModalTitle">Sincronizar Conta</h3>
-      <p class="modal-sub" id="platModalSub"></p>
-      <input type="hidden" id="platModalKey">
-
+      <h3>Sincronizar PSN</h3>
+      <p class="modal-sub">É daqui que vêm exclusivamente suas <strong>horas jogadas</strong> e capas. Cole seu token NPSSO (64 caracteres) — ele não é salvo em nenhum servidor e nunca vai para o backup HTML.</p>
       <div class="field">
-        <label id="platTokenLabel">Token / Identificador</label>
-        <input type="password" id="platTokenInput" placeholder="Cole o token ou gamertag...">
+        <label>Token NPSSO</label>
+        <input type="password" id="psnNpssoInput" placeholder="Cole o codigo aqui...">
       </div>
-      <div class="field" style="display:flex; align-items:center; gap:8px;">
-        <input type="checkbox" id="platRememberCheck" style="width:auto;" checked>
-        <label for="platRememberCheck" style="margin:0; text-transform:none; font-weight:500;">Lembrar neste aparelho (localStorage)</label>
+      <div class="field" style="display:flex; align-items:center; gap:8px; margin-top:-4px;">
+        <input type="checkbox" id="psnRememberCheck" style="width:auto;" checked>
+        <label for="psnRememberCheck" style="margin:0; text-transform:none; font-weight:500;">Lembrar apenas neste aparelho (localStorage)</label>
       </div>
-      <div class="field">
-        <label>Fallback / Importação JSON estruturado ({"games":[{"title":"","hours":12,"cover":""}]})</label>
-        <textarea id="platJsonImportInput" rows="4" placeholder='{"games":[{"title":"Zelda: TotK","hours":65,"lastPlayed":"2026-11-10"}]}'></textarea>
-      </div>
+      <p style="font-size:11px; color:#71717A; margin:6px 0 0; line-height:1.4;">
+        Nao sabe pegar o token? <a href="./guia.html#psn" style="color:#C4B5FD;">Veja o passo a passo no guia</a>.
+      </p>
       <div class="modal-actions">
-        <button class="btn btn-danger" id="platDisconnectBtn" onclick="disconnectPlatform()">Desconectar</button>
-        <button class="btn" onclick="closePlatformModal()">Cancelar</button>
-        <button class="btn btn-primary" id="platSyncBtn" onclick="syncPlatformNow()">Sincronizar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Lote: Plataforma -->
-  <div class="modal-backdrop" id="batchPlatformModalBackdrop" onclick="if(event.target===this) closeBatchPlatformModal()">
-    <div class="modal">
-      <h3>Alterar Plataforma em Lote</h3>
-      <p class="modal-sub">Aplicar aos jogos selecionados.</p>
-      <div class="field">
-        <label>Plataforma</label>
-        <select id="batchPlatformSelect">
-          <option value="psn">PlayStation (PSN)</option>
-          <option value="xbox">Xbox</option>
-          <option value="nintendo">Nintendo</option>
-          <option value="manual">Manual / Outro</option>
-        </select>
-      </div>
-      <div class="modal-actions">
-        <button class="btn" onclick="closeBatchPlatformModal()">Cancelar</button>
-        <button class="btn btn-primary" onclick="applyBatchPlatform()">Aplicar</button>
+        <button class="btn" onclick="closePsnModal()">Cancelar</button>
+        <button class="btn btn-primary" id="psnSyncBtn" onclick="syncPsnNow()">Sincronizar</button>
       </div>
     </div>
   </div>
@@ -812,7 +751,13 @@
   <div class="modal-backdrop" id="resetModalBackdrop" onclick="if(event.target===this) closeResetModal()">
     <div class="modal modal-danger">
       <h3 style="color:#FCA5A5;">⚠️ Limpar todos os dados?</h3>
-      <p class="modal-sub">Apaga jogos, motivos de drop, tokens locais de PSN/Xbox/Nintendo e caches do navegador.</p>
+      <p class="modal-sub">Apaga jogos, motivos de drop, token NPSSO local e caches do navegador.</p>
+      <ul class="danger-list">
+        <li>Todos os jogos cadastrados (Em progresso, Backlog, Concluídos e Dropados) serão apagados.</li>
+        <li>Horas jogadas (PSN), Horas de Campanha, ordem e motivos de drop serão perdidos.</li>
+        <li>Seu token NPSSO salvo localmente neste aparelho também será removido.</li>
+      </ul>
+      <div class="danger-tip">💡 Use <strong>Exportar backup (HTML)</strong> antes de limpar.</div>
       <div class="modal-actions">
         <button class="btn" onclick="closeResetModal()">Cancelar</button>
         <button class="btn btn-danger-solid" id="confirmResetBtn" onclick="confirmResetAll()">Sim, limpar tudo</button>
@@ -825,15 +770,7 @@
   <script>
     const STORAGE_KEY = 'SaveState_games_v1';
     const COLLAPSED_KEY = 'SaveState_collapsed_v1';
-    const ACCOUNTS_KEY = 'SaveState_accounts_v1';
-    const LEGACY_PSN_KEY = 'SaveState_psn_npsso';
-
-    const PLATFORM_META = {
-      psn: { label: 'PlayStation', badge: 'PSN', cls: 'psn', endpoint: '/api/psn', tokenLabel: 'Token NPSSO (64 chars)', sub: 'Consulta via /api/psn sem estado.' },
-      xbox: { label: 'Xbox Live', badge: 'Xbox', cls: 'xbox', endpoint: '/api/xbox', tokenLabel: 'Gamertag / Token XSTS', sub: 'Bloqueado por CORS no browser direto; usa /api/xbox ou JSON estruturado.' },
-      nintendo: { label: 'Nintendo', badge: 'Nintendo', cls: 'nintendo', endpoint: '/api/nintendo', tokenLabel: 'Session Token / NSA ID', sub: 'Bloqueado por CORS/auth no browser direto; usa /api/nintendo ou JSON estruturado.' },
-      manual: { label: 'Manual', badge: 'Manual', cls: '', endpoint: null, tokenLabel: '', sub: '' }
-    };
+    const PSN_KEY = 'SaveState_psn_npsso';
 
     const OVERTIME_JOKES = [
       "Passou de 20%... tá platinando ou se perdeu?",
@@ -844,13 +781,7 @@
     ];
 
     let games = [];
-    let accounts = {
-      psn: { connected: false, token: '', lastSync: null, count: 0 },
-      xbox: { connected: false, token: '', lastSync: null, count: 0 },
-      nintendo: { connected: false, token: '', lastSync: null, count: 0 }
-    };
     let currentFilter = 'all';
-    let currentPlatformFilter = 'all';
     let currentView = 'home';
     let collapsedSections = {};
     let selectedIds = new Set();
@@ -861,7 +792,6 @@
       const g = raw && typeof raw === 'object' ? { ...raw } : {};
       const status = ['Não iniciado', 'Em progresso', 'Finalizado', 'Dropado'].includes(g.status) ? g.status : 'Não iniciado';
       const checked = status === 'Finalizado' ? true : !!g.checked;
-      const platform = ['psn', 'xbox', 'nintendo', 'manual'].includes(g.platform) ? g.platform : (g.psn ? 'psn' : 'manual');
       return {
         id: String(g.id || (Date.now() + idx + Math.random())),
         title: String(g.title || 'Sem título'),
@@ -871,13 +801,11 @@
         checkedAt: checked ? (g.checkedAt || new Date().toISOString()) : null,
         droppedReason: status === 'Dropado' ? String(g.droppedReason || '') : (g.droppedReason ? String(g.droppedReason) : null),
         droppedAt: status === 'Dropado' ? (g.droppedAt || new Date().toISOString()) : (g.droppedAt || null),
-        platform,
         tags: Array.isArray(g.tags) ? g.tags.map(t => String(t).trim()).filter(Boolean) : [],
         hltbHours: typeof g.hltbHours === 'number' ? g.hltbHours : (g.hltbHours ? Number(g.hltbHours) || null : null),
         cover: g.cover || null,
         order: typeof g.order === 'number' ? g.order : idx,
-        psn: g.psn || null,
-        sync: g.sync || (g.psn ? { hours: g.psn.hours, lastPlayed: g.psn.lastPlayed, platform: 'psn' } : null)
+        psn: g.psn || null
       };
     }
 
@@ -889,23 +817,6 @@
           games = Array.isArray(parsed) ? parsed.map(migrateGame) : [];
         }
       } catch (e) { games = []; }
-
-      try {
-        const accRaw = localStorage.getItem(ACCOUNTS_KEY);
-        if (accRaw) {
-          const parsedAcc = JSON.parse(accRaw);
-          accounts = { ...accounts, ...parsedAcc };
-        }
-      } catch (e) {}
-
-      try {
-        const legacyNpsso = localStorage.getItem(LEGACY_PSN_KEY);
-        if (legacyNpsso && !accounts.psn.token) {
-          accounts.psn.connected = true;
-          accounts.psn.token = legacyNpsso;
-        }
-      } catch (e) {}
-
       try {
         const c = sessionStorage.getItem(COLLAPSED_KEY);
         if (c) collapsedSections = JSON.parse(c);
@@ -913,12 +824,7 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
-        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
-      } catch (e) {
-        showToast('Erro ao salvar no navegador.');
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(games)); } catch (e) { showToast('Erro ao salvar no navegador.'); }
     }
 
     function normalizeTitle(str) {
@@ -932,26 +838,19 @@
     function isDone(g) { return g.status === 'Finalizado' || (g.checked && g.status !== 'Dropado'); }
     function isDropped(g) { return g.status === 'Dropado'; }
 
-    function getPlayedHours(g) {
-      if (g.sync && g.sync.hours != null) return Number(g.sync.hours) || 0;
-      if (g.psn && g.psn.hours != null) return Number(g.psn.hours) || 0;
-      return 0;
-    }
-
     function getOvertimeJoke(g) {
-      const hrs = getPlayedHours(g);
-      if (!g.hltbHours || !hrs || hrs < g.hltbHours * 1.2) return null;
+      if (!g.hltbHours || !g.psn || g.psn.hours == null) return null;
+      if (g.psn.hours < g.hltbHours * 1.2) return null;
       let hash = 0;
       const key = String(g.id || g.title || '');
       for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
-      return '+' + Math.round(((hrs / g.hltbHours) - 1) * 100) + '% da campanha: ' + OVERTIME_JOKES[hash % OVERTIME_JOKES.length];
+      return '+' + Math.round(((g.psn.hours / g.hltbHours) - 1) * 100) + '% da campanha: ' + OVERTIME_JOKES[hash % OVERTIME_JOKES.length];
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       if (!t) return;
-      t.innerText = msg;
-      t.classList.add('show');
+      t.innerText = msg; t.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
     }
@@ -976,17 +875,9 @@
       document.getElementById('drawerBackdrop').classList.toggle('open', open);
     }
 
-    function updateAccountBadges() {
-      ['psn', 'xbox', 'nintendo'].forEach(k => {
-        const pill = document.getElementById('pill' + k[0].toUpperCase() + k.slice(1));
-        if (pill) {
-          pill.innerText = accounts[k]?.connected ? 'Conectado' : 'Off';
-          pill.classList.toggle('ok', !!accounts[k]?.connected);
-        }
-      });
-      const dropCount = games.filter(isDropped).length;
+    function updateDroppedCounter() {
       const el = document.getElementById('navDroppedCount');
-      if (el) el.innerText = String(dropCount);
+      if (el) el.innerText = String(games.filter(isDropped).length);
     }
 
     function switchView(view) {
@@ -997,7 +888,7 @@
     }
 
     function applyViewState() {
-      updateAccountBadges();
+      updateDroppedCounter();
       const isHome = currentView === 'home';
       const isCatalog = currentView === 'catalog';
       const isSuggest = currentView === 'suggestions';
@@ -1017,15 +908,14 @@
 
       if (isHome) {
         document.getElementById('pageTitle').innerText = 'SaveState';
-        document.getElementById('pageSub').innerText = 'Contas, curadoria e backlog local-first';
-        renderHomePlatforms();
+        document.getElementById('pageSub').innerText = 'Conheça o app e organize seu backlog';
       } else if (isCatalog) {
         document.getElementById('pageTitle').innerText = 'Catálogo';
         document.getElementById('pageSub').innerText = 'Toque longo para seleção múltipla';
         renderCatalog();
       } else if (isSuggest) {
         document.getElementById('pageTitle').innerText = 'Próxima Sugestão';
-        document.getElementById('pageSub').innerText = 'Escolha o próximo jogo pela sua vibe';
+        document.getElementById('pageSub').innerText = 'Escolha o próximo jogo pela sua vibe de hoje';
         renderSuggestions();
       } else {
         document.getElementById('pageTitle').innerText = 'Dropados';
@@ -1033,21 +923,6 @@
         renderDroppedView();
       }
       renderBatchBar();
-    }
-
-    function renderHomePlatforms() {
-      const grid = document.getElementById('homePlatformGrid');
-      if (!grid) return;
-      grid.innerHTML = ['psn', 'xbox', 'nintendo'].map(key => {
-        const meta = PLATFORM_META[key];
-        const acc = accounts[key] || {};
-        return '<div class="plat-card">' +
-          '<div class="plat-head"><span class="plat-name">' + escapeHtml(meta.label) + '</span>' +
-          '<span class="plat-pill ' + (acc.connected ? 'on' : 'off') + '">' + (acc.connected ? 'Conectado' : 'Desconectado') + '</span></div>' +
-          '<div class="plat-meta">' + (acc.lastSync ? 'Última sync: ' + formatDate(acc.lastSync) : escapeHtml(meta.sub)) + '</div>' +
-          '<div class="plat-actions"><button class="plat-btn primary" onclick="openPlatformModal(\'' + key + '\')">Gerenciar / Sync</button></div>' +
-        '</div>';
-      }).join('');
     }
 
     // Drop obrigatório
@@ -1060,17 +935,14 @@
       setTimeout(() => input.focus(), 40);
     }
 
-    function closeDropReasonModal() {
-      document.getElementById('dropReasonModalBackdrop').classList.remove('open');
-    }
+    function closeDropReasonModal() { document.getElementById('dropReasonModalBackdrop').classList.remove('open'); }
 
     function confirmDropReasonModal() {
       const id = document.getElementById('dropTargetGameId').value;
       const input = document.getElementById('dropReasonInput');
       const reason = input.value.trim();
-      const err = document.getElementById('dropReasonError');
       if (!reason) {
-        err.classList.add('show');
+        document.getElementById('dropReasonError').classList.add('show');
         input.focus();
         return;
       }
@@ -1079,24 +951,16 @@
       if (g.status !== 'Dropado') {
         g.prevStatus = (!isDone(g) && g.status !== 'Dropado') ? g.status : 'Não iniciado';
       }
-      g.status = 'Dropado';
-      g.checked = false;
-      g.checkedAt = null;
-      g.droppedReason = reason;
-      g.droppedAt = g.droppedAt || new Date().toISOString();
-      saveState();
-      closeDropReasonModal();
+      g.status = 'Dropado'; g.checked = false; g.checkedAt = null;
+      g.droppedReason = reason; g.droppedAt = g.droppedAt || new Date().toISOString();
+      saveState(); closeDropReasonModal();
       showToast('"' + g.title + '" movido para Dropados.');
       applyViewState();
     }
 
     function reactivateDroppedGame(id, targetStatus) {
-      const g = games.find(x => x.id === id);
-      if (!g) return;
-      g.status = targetStatus;
-      g.prevStatus = targetStatus;
-      g.checked = false;
-      g.checkedAt = null;
+      const g = games.find(x => x.id === id); if (!g) return;
+      g.status = targetStatus; g.prevStatus = targetStatus; g.checked = false; g.checkedAt = null;
       saveState();
       showToast('"' + g.title + '" reativado para ' + targetStatus + '.');
       applyViewState();
@@ -1105,8 +969,7 @@
     // Modal Jogo
     function toggleModalDropReasonField() {
       const status = document.getElementById('gameStatusInput').value;
-      const field = document.getElementById('modalDropReasonField');
-      field.style.display = status === 'Dropado' ? 'block' : 'none';
+      document.getElementById('modalDropReasonField').style.display = status === 'Dropado' ? 'block' : 'none';
       document.getElementById('modalDropReasonError').classList.remove('show');
     }
 
@@ -1115,7 +978,6 @@
       document.getElementById('editGameId').value = g ? g.id : '';
       document.getElementById('gameModalTitle').innerText = g ? 'Editar Jogo' : 'Adicionar Jogo';
       document.getElementById('gameTitleInput').value = g ? g.title : '';
-      document.getElementById('gamePlatformInput').value = g ? (g.platform || 'manual') : 'psn';
       document.getElementById('gameStatusInput').value = g ? g.status : 'Não iniciado';
       document.getElementById('gameDropReasonInput').value = g ? (g.droppedReason || '') : '';
       document.getElementById('gameTagsInput').value = g && Array.isArray(g.tags) ? g.tags.join(', ') : '';
@@ -1124,22 +986,16 @@
       document.getElementById('deleteGameBtn').style.display = g ? 'inline-block' : 'none';
       toggleModalDropReasonField();
 
-      const box = document.getElementById('syncReadonlyBox');
-      const hrs = g ? getPlayedHours(g) : 0;
-      if (g && hrs > 0) {
-        document.getElementById('syncReadonlyVal').innerText = hrs + 'h';
-        document.getElementById('syncReadonlyPlat').innerText = (PLATFORM_META[g.platform]?.badge || 'SYNC').toUpperCase();
-        box.style.display = 'flex';
-      } else {
-        box.style.display = 'none';
-      }
+      const psnBox = document.getElementById('psnReadonlyBox');
+      if (g && g.psn && g.psn.hours != null) {
+        document.getElementById('psnReadonlyVal').innerText = g.psn.hours + 'h';
+        psnBox.style.display = 'flex';
+      } else psnBox.style.display = 'none';
 
       document.getElementById('gameModalBackdrop').classList.add('open');
     }
 
-    function closeGameModal() {
-      document.getElementById('gameModalBackdrop').classList.remove('open');
-    }
+    function closeGameModal() { document.getElementById('gameModalBackdrop').classList.remove('open'); }
 
     function saveGameFromModal() {
       const id = document.getElementById('editGameId').value;
@@ -1149,13 +1005,11 @@
       const status = document.getElementById('gameStatusInput').value;
       const dropReason = document.getElementById('gameDropReasonInput').value.trim();
       if (status === 'Dropado' && !dropReason) {
-        const err = document.getElementById('modalDropReasonError');
-        err.classList.add('show');
+        document.getElementById('modalDropReasonError').classList.add('show');
         document.getElementById('gameDropReasonInput').focus();
         return;
       }
 
-      const platform = document.getElementById('gamePlatformInput').value;
       const tags = document.getElementById('gameTagsInput').value.split(',').map(s => s.trim()).filter(Boolean);
       const cover = document.getElementById('gameCoverInput').value.trim() || null;
       const rawCamp = document.getElementById('gameCampaignHoursInput').value.trim();
@@ -1165,328 +1019,156 @@
       if (id) {
         const g = games.find(x => x.id === id);
         if (g) {
-          g.title = title;
-          g.platform = platform;
-          g.status = status;
-          g.tags = tags;
+          g.title = title; g.status = status; g.tags = tags;
           g.checked = status === 'Finalizado';
           g.checkedAt = status === 'Finalizado' ? (g.checkedAt || new Date().toISOString()) : null;
-          if (status === 'Dropado') {
-            g.droppedReason = dropReason;
-            g.droppedAt = g.droppedAt || new Date().toISOString();
-          } else {
-            g.prevStatus = status;
-          }
-          g.cover = cover;
-          g.hltbHours = hltbHours;
+          if (status === 'Dropado') { g.droppedReason = dropReason; g.droppedAt = g.droppedAt || new Date().toISOString(); }
+          else g.prevStatus = status;
+          g.cover = cover; g.hltbHours = hltbHours;
         }
         showToast('Jogo atualizado.');
       } else {
         games.push(migrateGame({
-          id: Date.now().toString(),
-          title,
-          platform,
-          status,
-          tags,
+          id: Date.now().toString(), title, status, tags,
           checked: status === 'Finalizado',
           checkedAt: status === 'Finalizado' ? new Date().toISOString() : null,
           droppedReason: status === 'Dropado' ? dropReason : null,
           droppedAt: status === 'Dropado' ? new Date().toISOString() : null,
-          hltbHours,
-          cover,
-          order: games.length
+          hltbHours, cover, order: games.length, psn: null
         }));
-        showToast('Jogo adicionado.');
+        showToast('Jogo adicionado ao SaveState.');
       }
-      saveState();
-      closeGameModal();
-      applyViewState();
+      saveState(); closeGameModal(); applyViewState();
     }
 
     function deleteCurrentGame() {
       const id = document.getElementById('editGameId').value;
       const g = games.find(x => x.id === id);
-      if (!g || !confirm('Excluir "' + g.title + '"?')) return;
-      games = games.filter(x => x.id !== id);
-      selectedIds.delete(id);
-      saveState();
-      closeGameModal();
-      showToast('Jogo removido.');
-      applyViewState();
+      if (!g || !confirm('Excluir "' + g.title + '" do seu backlog?')) return;
+      games = games.filter(x => x.id !== id); selectedIds.delete(id);
+      saveState(); closeGameModal(); showToast('Jogo removido.'); applyViewState();
     }
 
     // Seleção Múltipla & Lote
     function enterSelectionMode(initialId = null) {
-      isSelectionMode = true;
-      document.body.classList.add('selection-mode');
+      isSelectionMode = true; document.body.classList.add('selection-mode');
       if (initialId) selectedIds.add(initialId);
-      renderBatchBar();
-      applyViewState();
+      renderBatchBar(); applyViewState();
     }
-
     function exitSelectionMode() {
-      isSelectionMode = false;
-      selectedIds.clear();
-      document.body.classList.remove('selection-mode');
-      renderBatchBar();
-      applyViewState();
+      isSelectionMode = false; selectedIds.clear(); document.body.classList.remove('selection-mode');
+      renderBatchBar(); applyViewState();
     }
-
     function toggleSelectId(id) {
-      if (selectedIds.has(id)) selectedIds.delete(id);
-      else selectedIds.add(id);
-      if (selectedIds.size === 0) {
-        exitSelectionMode();
-        return;
-      }
-      renderBatchBar();
-      document.querySelectorAll('.card[data-id]').forEach(el => {
-        el.classList.toggle('selected', selectedIds.has(el.dataset.id));
-      });
-    }
-
-    function selectAllVisible() {
-      const ids = [...document.querySelectorAll('.card[data-id]')].map(el => el.dataset.id);
-      ids.forEach(id => selectedIds.add(id));
+      if (selectedIds.has(id)) selectedIds.delete(id); else selectedIds.add(id);
+      if (selectedIds.size === 0) { exitSelectionMode(); return; }
       renderBatchBar();
       document.querySelectorAll('.card[data-id]').forEach(el => el.classList.toggle('selected', selectedIds.has(el.dataset.id)));
     }
-
+    function selectAllVisible() {
+      [...document.querySelectorAll('.card[data-id]')].map(el => el.dataset.id).forEach(id => selectedIds.add(id));
+      renderBatchBar();
+      document.querySelectorAll('.card[data-id]').forEach(el => el.classList.toggle('selected', selectedIds.has(el.dataset.id)));
+    }
     function renderBatchBar() {
-      const bar = document.getElementById('batchBar');
-      const txt = document.getElementById('batchCountText');
+      const bar = document.getElementById('batchBar'); const txt = document.getElementById('batchCountText');
       if (!bar || !txt) return;
       txt.innerText = selectedIds.size + ' selecionado(s)';
       bar.classList.toggle('open', isSelectionMode && selectedIds.size > 0);
     }
-
     function batchSetStatus(status) {
-      if (status === 'Dropado') {
-        showToast('Dropado exige motivo individual.');
-        return;
-      }
+      if (status === 'Dropado') { showToast('Dropado exige motivo individual.'); return; }
       let cnt = 0;
       games.forEach(g => {
         if (selectedIds.has(g.id)) {
-          g.status = status;
-          g.prevStatus = status;
-          g.checked = status === 'Finalizado';
+          g.status = status; g.prevStatus = status; g.checked = status === 'Finalizado';
           g.checkedAt = status === 'Finalizado' ? (g.checkedAt || new Date().toISOString()) : null;
           cnt++;
         }
       });
-      saveState();
-      showToast(cnt + ' jogo(s) atualizados para ' + status + '.');
-      exitSelectionMode();
+      saveState(); showToast(cnt + ' jogo(s) atualizados para ' + status + '.'); exitSelectionMode();
     }
-
-    function openBatchPlatformModal() { document.getElementById('batchPlatformModalBackdrop').classList.add('open'); }
-    function closeBatchPlatformModal() { document.getElementById('batchPlatformModalBackdrop').classList.remove('open'); }
-    function applyBatchPlatform() {
-      const plat = document.getElementById('batchPlatformSelect').value;
-      let cnt = 0;
-      games.forEach(g => { if (selectedIds.has(g.id)) { g.platform = plat; cnt++; } });
-      saveState();
-      closeBatchPlatformModal();
-      showToast(cnt + ' jogo(s) movidos para ' + (PLATFORM_META[plat]?.label || plat) + '.');
-      exitSelectionMode();
-    }
-
-    function openBatchTagModal() {
-      document.getElementById('batchTagInput').value = '';
-      document.getElementById('batchTagModalBackdrop').classList.add('open');
-    }
+    function openBatchTagModal() { document.getElementById('batchTagInput').value = ''; document.getElementById('batchTagModalBackdrop').classList.add('open'); }
     function closeBatchTagModal() { document.getElementById('batchTagModalBackdrop').classList.remove('open'); }
     function applyBatchTag(mode) {
       const rawTags = document.getElementById('batchTagInput').value.split(',').map(s => s.trim()).filter(Boolean);
-      if (rawTags.length === 0) { showToast('Digite ao menos uma tag.'); return; }
+      if (!rawTags.length) { showToast('Digite ao menos uma tag.'); return; }
       let cnt = 0;
       games.forEach(g => {
         if (selectedIds.has(g.id)) {
-          const base = mode === 'replace' ? [] : (Array.isArray(g.tags) ? g.tags : []);
-          g.tags = [...new Set([...base, ...rawTags])];
+          g.tags = [...new Set([...(mode === 'replace' ? [] : (g.tags || [])), ...rawTags])];
           cnt++;
         }
       });
-      saveState();
-      closeBatchTagModal();
-      showToast('Tags aplicadas a ' + cnt + ' jogo(s).');
-      exitSelectionMode();
+      saveState(); closeBatchTagModal(); showToast('Tags aplicadas a ' + cnt + ' jogo(s).'); exitSelectionMode();
     }
-
-    async function batchSyncCovers() {
-      const targets = games.filter(g => selectedIds.has(g.id));
-      const plats = [...new Set(targets.map(g => g.platform).filter(p => ['psn', 'xbox', 'nintendo'].includes(p)))];
-      if (plats.length === 0) { showToast('Selecione jogos PSN, Xbox ou Nintendo.'); return; }
-      let updated = 0;
-      for (const p of plats) {
-        const res = await fetchPlatformGames(p, accounts[p]?.token || '');
-        if (res.ok && Array.isArray(res.games)) {
-          const map = new Map(res.games.filter(x => x.cover).map(x => [normalizeTitle(x.title), x.cover]));
-          targets.filter(g => g.platform === p).forEach(g => {
-            const c = map.get(normalizeTitle(g.title));
-            if (c) { g.cover = c; updated++; }
-          });
-        }
-      }
-      saveState();
-      showToast(updated + ' capa(s) sincronizada(s).');
-      exitSelectionMode();
-    }
-
     function batchDeleteGames() {
       if (!confirm('Excluir ' + selectedIds.size + ' jogo(s) selecionado(s)?')) return;
       games = games.filter(g => !selectedIds.has(g.id));
-      saveState();
-      showToast('Jogos removidos.');
-      exitSelectionMode();
+      saveState(); showToast('Jogos removidos.'); exitSelectionMode();
     }
 
-    // Sincronização PSN / Xbox / Nintendo
-    function openPlatformModal(key) {
-      const meta = PLATFORM_META[key];
-      const acc = accounts[key] || {};
-      document.getElementById('platModalKey').value = key;
-      document.getElementById('platModalTitle').innerText = 'Sincronizar ' + meta.label;
-      document.getElementById('platModalSub').innerText = meta.sub;
-      document.getElementById('platTokenLabel').innerText = meta.tokenLabel;
-      document.getElementById('platTokenInput').value = acc.token || '';
-      document.getElementById('platJsonImportInput').value = '';
-      document.getElementById('platModalBackdrop').classList.add('open');
+    // PSN (original)
+    function openPsnModal() {
+      let saved = '';
+      try { saved = localStorage.getItem(PSN_KEY) || ''; } catch (e) {}
+      document.getElementById('psnNpssoInput').value = saved;
+      document.getElementById('psnModalBackdrop').classList.add('open');
     }
-
-    function closePlatformModal() { document.getElementById('platModalBackdrop').classList.remove('open'); }
-
-    function disconnectPlatform() {
-      const key = document.getElementById('platModalKey').value;
-      accounts[key] = { connected: false, token: '', lastSync: accounts[key]?.lastSync || null, count: 0 };
-      if (key === 'psn') { try { localStorage.removeItem(LEGACY_PSN_KEY); } catch (e) {} }
-      saveState();
-      closePlatformModal();
-      applyViewState();
-      showToast(PLATFORM_META[key].label + ' desconectada.');
-    }
-
-    async function fetchPlatformGames(key, token) {
-      const endpoint = PLATFORM_META[key]?.endpoint;
-      if (!endpoint) return { ok: false, games: [] };
+    function closePsnModal() { document.getElementById('psnModalBackdrop').classList.remove('open'); }
+    async function syncPsnNow() {
+      const npsso = document.getElementById('psnNpssoInput').value.trim();
+      const remember = document.getElementById('psnRememberCheck').checked;
+      if (!npsso) { showToast('Cole seu token NPSSO.'); return; }
+      try { if (remember) localStorage.setItem(PSN_KEY, npsso); else localStorage.removeItem(PSN_KEY); } catch (e) {}
+      const btn = document.getElementById('psnSyncBtn'); const oldText = btn.innerText;
+      btn.innerText = 'Buscando...'; btn.disabled = true;
       try {
-        const resp = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token, npsso: token })
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) return { ok: false, error: data.error || 'Endpoint indisponível' };
-        return { ok: true, games: Array.isArray(data.games) ? data.games : [] };
-      } catch (e) {
-        return { ok: false, error: 'Sem backend/CORS para ' + PLATFORM_META[key].label };
-      }
+        const resp = await fetch('/api/psn', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ npsso }) });
+        const data = await resp.json();
+        if (!resp.ok) { showToast(data.error || 'Erro ao sincronizar PSN.'); return; }
+        const psnGames = Array.isArray(data.games) ? data.games : [];
+        let updated = 0, added = 0;
+        for (const pg of psnGames) {
+          const key = normalizeTitle(pg.title);
+          const match = games.find(g => normalizeTitle(g.title) === key);
+          if (match) {
+            match.psn = { hours: pg.hours != null ? pg.hours : (match.psn ? match.psn.hours : null), lastPlayed: pg.lastPlayed || (match.psn ? match.psn.lastPlayed : null) };
+            if (!match.cover && pg.cover) match.cover = pg.cover;
+            updated++;
+          } else {
+            games.push(migrateGame({ id: (Date.now() + Math.random()).toString(), title: pg.title, status: 'Não iniciado', cover: pg.cover || null, order: games.length, psn: { hours: pg.hours, lastPlayed: pg.lastPlayed } }));
+            added++;
+          }
+        }
+        saveState(); closePsnModal();
+        showToast('PSN sincronizada: ' + added + ' novo(s), ' + updated + ' atualizado(s).');
+        applyViewState();
+      } catch (e) { showToast('Falha de rede ao chamar /api/psn.'); }
+      finally { btn.innerText = oldText; btn.disabled = false; }
     }
-
-    async function syncPlatformNow() {
-      const key = document.getElementById('platModalKey').value;
-      const token = document.getElementById('platTokenInput').value.trim();
-      const remember = document.getElementById('platRememberCheck').checked;
-      const rawJson = document.getElementById('platJsonImportInput').value.trim();
-
-      let importedGames = [];
-      if (rawJson) {
-        try {
-          const parsed = JSON.parse(rawJson);
-          importedGames = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.games) ? parsed.games : []);
-        } catch (e) {
-          showToast('JSON de fallback inválido.');
-          return;
-        }
-      } else {
-        if (!token) { showToast('Informe token/identificador ou cole JSON.'); return; }
-        const btn = document.getElementById('platSyncBtn');
-        const prev = btn.innerText;
-        btn.innerText = 'Buscando...';
-        btn.disabled = true;
-        const res = await fetchPlatformGames(key, token);
-        btn.innerText = prev;
-        btn.disabled = false;
-        if (!res.ok) {
-          showToast(res.error + ' — use o JSON estruturado abaixo.');
-          return;
-        }
-        importedGames = res.games;
-      }
-
-      accounts[key] = {
-        connected: true,
-        token: remember ? token : '',
-        lastSync: new Date().toISOString(),
-        count: importedGames.length
-      };
-      if (key === 'psn') {
-        try {
-          if (remember && token) localStorage.setItem(LEGACY_PSN_KEY, token);
-          else localStorage.removeItem(LEGACY_PSN_KEY);
-        } catch (e) {}
-      }
-
-      let added = 0, updated = 0;
-      for (const pg of importedGames) {
-        if (!pg || !pg.title) continue;
-        const kTitle = normalizeTitle(pg.title);
-        const match = games.find(g => normalizeTitle(g.title) === kTitle);
-        const syncObj = { hours: pg.hours != null ? Number(pg.hours) : null, lastPlayed: pg.lastPlayed || null, platform: key };
-        if (match) {
-          match.platform = key;
-          match.sync = { ...(match.sync || {}), ...syncObj };
-          if (key === 'psn') match.psn = { hours: syncObj.hours, lastPlayed: syncObj.lastPlayed };
-          if (!match.cover && pg.cover) match.cover = pg.cover;
-          updated++;
-        } else {
-          games.push(migrateGame({
-            id: (Date.now() + Math.random()).toString(),
-            title: pg.title,
-            platform: key,
-            status: 'Não iniciado',
-            cover: pg.cover || null,
-            order: games.length,
-            psn: key === 'psn' ? { hours: syncObj.hours, lastPlayed: syncObj.lastPlayed } : null,
-            sync: syncObj
-          }));
-          added++;
-        }
-      }
-
-      saveState();
-      closePlatformModal();
-      applyViewState();
-      showToast(PLATFORM_META[key].label + ': ' + added + ' novo(s), ' + updated + ' atualizado(s).');
-    }
-
     async function forceUpdateCovers() {
-      const connectedPlats = ['psn', 'xbox', 'nintendo'].filter(k => accounts[k]?.connected && accounts[k]?.token);
-      if (connectedPlats.length === 0) {
-        showToast('Conecte PSN, Xbox ou Nintendo para atualizar capas.');
-        openPlatformModal('psn');
-        return;
-      }
-      let updated = 0;
-      for (const key of connectedPlats) {
-        const res = await fetchPlatformGames(key, accounts[key].token);
-        if (res.ok && Array.isArray(res.games)) {
-          const map = new Map(res.games.filter(x => x.cover).map(x => [normalizeTitle(x.title), x.cover]));
-          games.forEach(g => {
-            if (g.platform === key && map.has(normalizeTitle(g.title))) {
-              g.cover = map.get(normalizeTitle(g.title));
-              updated++;
-            }
-          });
+      let npsso = '';
+      try { npsso = (localStorage.getItem(PSN_KEY) || '').trim(); } catch (e) {}
+      if (!npsso) { showToast('Cole seu token NPSSO para buscar as capas.'); openPsnModal(); return; }
+      if (!games.length) { showToast('Nenhum jogo na lista para atualizar.'); return; }
+      showToast('Atualizando capas via PSN...');
+      try {
+        const resp = await fetch('/api/psn', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ npsso }) });
+        const data = await resp.json();
+        if (!resp.ok) { showToast(data.error || 'Erro ao buscar capas na PSN.'); return; }
+        const coverMap = new Map((Array.isArray(data.games) ? data.games : []).filter(pg => pg.cover).map(pg => [normalizeTitle(pg.title), pg.cover]));
+        let updatedCovers = 0;
+        for (const g of games) {
+          const found = coverMap.get(normalizeTitle(g.title));
+          if (found) { g.cover = found; updatedCovers++; }
         }
-      }
-      saveState();
-      applyViewState();
-      showToast(updated + ' capa(s) atualizada(s).');
+        saveState(); applyViewState();
+        showToast(updatedCovers + ' capa(s) atualizada(s)!');
+      } catch (e) { showToast('Falha de rede ao atualizar capas.'); }
     }
 
-    // JSON de horas
+    // JSON de horas & Backup
     function openHoursJsonModal() { document.getElementById('hoursJsonInput').value = ''; document.getElementById('hoursJsonModalBackdrop').classList.add('open'); }
     function closeHoursJsonModal() { document.getElementById('hoursJsonModalBackdrop').classList.remove('open'); }
     function copyAiPromptForSingleGame() {
@@ -1513,20 +1195,16 @@
       } catch (e) { showToast('JSON inválido.'); }
     }
 
-    // Backup HTML (nunca inclui tokens)
     function exportBackupHtml() {
-      const payload = { app: 'SaveState', version: 2, exportedAt: new Date().toISOString(), games };
+      const payload = { app: 'SaveState', version: 1, exportedAt: new Date().toISOString(), games };
       const safeJson = JSON.stringify(payload, null, 2).replace(/</g, '\\u003c');
       const html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Backup SaveState</title></head><body>' +
         '<script id="backlog-backup-data" type="application/json">' + safeJson + '<\/script></body></html>';
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = 'SaveState_Backup_' + new Date().toISOString().slice(0, 10) + '.html';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup HTML exportado.');
+      a.href = url; a.download = 'SaveState_Backup_' + new Date().toISOString().slice(0, 10) + '.html';
+      a.click(); URL.revokeObjectURL(url); showToast('Backup HTML exportado.');
     }
     function triggerImportBackup() { document.getElementById('backupFileInput').click(); }
     function handleImportBackupFile(ev) {
@@ -1537,14 +1215,11 @@
         if (!m) { showToast('Backup inválido.'); return; }
         try {
           const parsed = JSON.parse(m[1]);
-          const imported = Array.isArray(parsed.games) ? parsed.games.map(migrateGame) : [];
-          games = imported;
-          saveState(); applyViewState();
-          showToast(imported.length + ' jogo(s) importado(s).');
+          games = Array.isArray(parsed.games) ? parsed.games.map(migrateGame) : [];
+          saveState(); applyViewState(); showToast(games.length + ' jogo(s) importado(s).');
         } catch (err) { showToast('Erro ao ler backup.'); }
       };
-      r.readAsText(file);
-      ev.target.value = '';
+      r.readAsText(file); ev.target.value = '';
     }
 
     function openResetModal() { document.getElementById('resetModalBackdrop').classList.add('open'); }
@@ -1558,21 +1233,19 @@
       window.location.reload();
     }
 
-    // Catálogo, Filtros & Long-Press
+    // Catálogo, Dropados & Sugestões
     function setFilter(filter, el) {
       currentFilter = filter;
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      el.classList.add('active');
-      renderCatalog();
+      el.classList.add('active'); renderCatalog();
     }
-    function setPlatformFilter(val) { currentPlatformFilter = val; renderCatalog(); }
     function toggleSection(key) {
       collapsedSections[key] = !collapsedSections[key];
       try { sessionStorage.setItem(COLLAPSED_KEY, JSON.stringify(collapsedSections)); } catch (e) {}
       const block = document.querySelector('.section-block[data-sec="' + key + '"]');
       if (block) block.classList.toggle('collapsed', !!collapsedSections[key]);
     }
-    function toggleDone(id) {
+    function toggleLocal(id) {
       const g = games.find(x => x.id === id); if (!g) return;
       if (!isDone(g)) {
         g.prevStatus = (!isDropped(g) && g.status !== 'Finalizado') ? g.status : 'Não iniciado';
@@ -1593,12 +1266,9 @@
       card.className = 'card' + (selectedIds.has(g.id) ? ' selected' : '');
       card.dataset.id = g.id;
 
-      const platMeta = PLATFORM_META[g.platform] || PLATFORM_META.manual;
-      const hrs = getPlayedHours(g);
       const chips = [];
-      chips.push('<span class="plat-badge ' + platMeta.cls + '">' + escapeHtml(platMeta.badge) + '</span>');
-      if (hrs > 0) chips.push('<span class="psn-chip">🎮 ' + hrs + 'h</span>');
-      if (g.hltbHours != null) chips.push('<span class="hltb-chip" onclick="event.stopPropagation(); openGameModal(\'' + g.id + '\')">⏳ ~' + g.hltbHours + 'h</span>');
+      if (g.psn && g.psn.hours != null) chips.push('<span class="psn-chip">🎮 ' + g.psn.hours + 'h PSN</span>');
+      if (g.hltbHours != null) chips.push('<span class="hltb-chip" onclick="event.stopPropagation(); openGameModal(\'' + g.id + '\')">⏳ Campanha ~' + g.hltbHours + 'h</span>');
       else chips.push('<span class="add-hours-chip" onclick="event.stopPropagation(); openGameModal(\'' + g.id + '\')">+ Campanha</span>');
       (g.tags || []).slice(0, 3).forEach(t => chips.push('<span class="tag-chip">#' + escapeHtml(t) + '</span>'));
 
@@ -1628,30 +1298,24 @@
         '</div>' +
         (showDropBox ? '' : '<div class="actions"><button class="check-btn ' + (isDone(g) ? 'checked' : '') + '" onclick="event.stopPropagation(); toggleLocal(\'' + g.id + '\')">✓</button></div>');
 
-      // Long-press pointer (touch + mouse) sem conflitar com scroll
       let pressTimer = null, startX = 0, startY = 0, longPressed = false;
       card.addEventListener('pointerdown', (e) => {
         if (e.target.closest('.drag-handle') || e.target.closest('.check-btn') || e.target.closest('.select-check') || e.target.closest('.mini-action-btn')) return;
         startX = e.clientX; startY = e.clientY; longPressed = false;
         pressTimer = setTimeout(() => {
           longPressed = true;
-          if (!isSelectionMode) enterSelectionMode(g.id);
-          else toggleSelectId(g.id);
+          if (!isSelectionMode) enterSelectionMode(g.id); else toggleSelectId(g.id);
         }, 520);
       });
       card.addEventListener('pointermove', (e) => {
-        if (pressTimer && (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10)) {
-          clearTimeout(pressTimer); pressTimer = null;
-        }
+        if (pressTimer && (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10)) { clearTimeout(pressTimer); pressTimer = null; }
       });
       const clearPress = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
-      card.addEventListener('pointerup', clearPress);
-      card.addEventListener('pointercancel', clearPress);
+      card.addEventListener('pointerup', clearPress); card.addEventListener('pointercancel', clearPress);
 
       card.querySelector('.info').addEventListener('click', () => {
         if (longPressed) { longPressed = false; return; }
-        if (isSelectionMode) toggleSelectId(g.id);
-        else openGameModal(g.id);
+        if (isSelectionMode) toggleSelectId(g.id); else openGameModal(g.id);
       });
 
       if (allowSwipeBacklog && !isSelectionMode) {
@@ -1722,24 +1386,22 @@
       btn.innerHTML = '<div class="section-toggle-left"><span class="section-title">' + title + '</span><span class="section-count">' + list.length + '</span></div><span class="section-chevron">▾</span>';
       block.appendChild(btn);
       if (allowSwipe && list.length > 0 && !isSelectionMode) {
-        const hint = document.createElement('div'); hint.className = 'swipe-hint'; hint.innerText = '↔ Arraste para devolver ao Backlog'; block.appendChild(hint);
+        const hint = document.createElement('div'); hint.className = 'swipe-hint'; hint.innerText = '↔ Arraste para o lado para voltar ao Backlog'; block.appendChild(hint);
       }
       const listEl = document.createElement('div'); listEl.className = 'list';
       if (list.length === 0) listEl.innerHTML = '<div class="empty">' + emptyMsg + '</div>';
       else list.forEach(g => listEl.appendChild(createCardElement(g, allowSwipe, showDropBox)));
-      attachDragAndDrop(listEl);
-      block.appendChild(listEl);
-      return block;
+      attachDragAndDrop(listEl); block.appendChild(listEl); return block;
     }
 
     function renderCatalog() {
-      const scoped = currentPlatformFilter === 'all' ? games : games.filter(g => (g.platform || 'manual') === currentPlatformFilter);
-      const doneGames = scoped.filter(isDone);
-      const inProgGames = scoped.filter(g => !isDone(g) && !isDropped(g) && g.status === 'Em progresso');
-      const backlogGames = scoped.filter(g => !isDone(g) && !isDropped(g) && g.status !== 'Em progresso');
-      const droppedGames = scoped.filter(isDropped);
-      const totalHrs = Math.round(scoped.reduce((acc, g) => acc + getPlayedHours(g), 0) * 10) / 10;
-      const pct = scoped.length > 0 ? Math.round((doneGames.length / scoped.length) * 100) : 0;
+      const total = games.length;
+      const doneGames = games.filter(isDone);
+      const inProgGames = games.filter(g => !isDone(g) && !isDropped(g) && g.status === 'Em progresso');
+      const backlogGames = games.filter(g => !isDone(g) && !isDropped(g) && g.status !== 'Em progresso');
+      const droppedGames = games.filter(isDropped);
+      const totalHrs = Math.round(games.reduce((acc, g) => acc + (g.psn && g.psn.hours ? g.psn.hours : 0), 0) * 10) / 10;
+      const pct = total > 0 ? Math.round((doneGames.length / total) * 100) : 0;
 
       document.getElementById('pctText').innerText = pct + '%';
       document.getElementById('progressFill').style.width = pct + '%';
@@ -1748,16 +1410,14 @@
       document.getElementById('countDropped').innerText = droppedGames.length;
       document.getElementById('totalHours').innerText = totalHrs + 'h';
 
-      const container = document.getElementById('sectionsContainer');
-      container.innerHTML = '';
-
+      const container = document.getElementById('sectionsContainer'); container.innerHTML = '';
       if (currentFilter === 'all') {
-        container.appendChild(buildCollapsibleSection('prog', 'Em progresso', inProgGames, 'Nenhum jogo em progresso.', 'sec-prog', true, false));
-        container.appendChild(buildCollapsibleSection('backlog', 'Backlog', backlogGames, 'Backlog vazio.', 'sec-backlog', false, false));
-        container.appendChild(buildCollapsibleSection('done', 'Concluídos', doneGames, 'Nenhum concluído.', 'sec-done', false, false));
+        container.appendChild(buildCollapsibleSection('prog', 'Em progresso', inProgGames, 'Nenhum jogo em progresso agora.', 'sec-prog', true, false));
+        container.appendChild(buildCollapsibleSection('backlog', 'Backlog', backlogGames, 'Seu backlog está vazio! Clique em + Jogo para começar.', 'sec-backlog', false, false));
+        container.appendChild(buildCollapsibleSection('done', 'Concluídos', doneGames, 'Nenhum jogo finalizado ainda.', 'sec-done', false, false));
         container.appendChild(buildCollapsibleSection('dropped', 'Dropados', droppedGames, 'Nenhum jogo dropado.', 'sec-dropped', false, true));
       } else {
-        const list = scoped.filter(g =>
+        const list = games.filter(g =>
           currentFilter === 'Finalizado' ? isDone(g) :
           currentFilter === 'Dropado' ? isDropped(g) :
           (!isDone(g) && !isDropped(g) && g.status === currentFilter)
@@ -1765,37 +1425,29 @@
         const fList = document.createElement('div'); fList.className = 'list';
         if (list.length === 0) fList.innerHTML = '<div class="empty">Nenhum jogo nesta categoria.</div>';
         else list.forEach(g => fList.appendChild(createCardElement(g, currentFilter === 'Em progresso', currentFilter === 'Dropado')));
-        attachDragAndDrop(fList);
-        container.appendChild(fList);
+        attachDragAndDrop(fList); container.appendChild(fList);
       }
     }
 
     function renderDroppedView() {
-      const plat = document.getElementById('droppedPlatformFilter')?.value || 'all';
       const sort = document.getElementById('droppedSortSelect')?.value || 'recent';
-      let list = games.filter(isDropped);
-      if (plat !== 'all') list = list.filter(g => (g.platform || 'manual') === plat);
+      const list = games.filter(isDropped).slice();
       if (sort === 'title') list.sort((a, b) => a.title.localeCompare(b.title));
       else if (sort === 'oldest') list.sort((a, b) => new Date(a.droppedAt || 0) - new Date(b.droppedAt || 0));
       else list.sort((a, b) => new Date(b.droppedAt || 0) - new Date(a.droppedAt || 0));
 
-      const container = document.getElementById('droppedListContainer');
-      container.innerHTML = '';
-      if (list.length === 0) {
-        container.innerHTML = '<div class="empty">Nenhum jogo dropado neste filtro.</div>';
-        return;
-      }
+      const container = document.getElementById('droppedListContainer'); container.innerHTML = '';
+      if (!list.length) { container.innerHTML = '<div class="empty">Nenhum jogo dropado.</div>'; return; }
       list.forEach(g => container.appendChild(createCardElement(g, false, true)));
     }
 
     function renderSuggestions() {
-      const container = document.getElementById('suggestionsContent');
-      container.innerHTML = '';
+      const container = document.getElementById('suggestionsContent'); container.innerHTML = '';
       const pending = games.filter(g => !isDone(g) && !isDropped(g) && g.hltbHours > 0);
-      const almost = pending.filter(g => getPlayedHours(g) >= 5).map(g => {
-        const played = getPlayedHours(g);
+      const almost = pending.filter(g => (g.psn && g.psn.hours || 0) >= 5).map(g => {
+        const played = g.psn.hours;
         const rem = Math.max(0, Math.round((g.hltbHours - played) * 10) / 10);
-        return { game: g, pct: Math.min(100, Math.round((played / g.hltbHours) * 100)), metaText: played + 'h de ~' + g.hltbHours + 'h', pillText: rem === 0 ? 'Reta final!' : 'Faltam ~' + rem + 'h' };
+        return { game: g, pct: Math.min(100, Math.round((played / g.hltbHours) * 100)), metaText: played + 'h PSN de ~' + g.hltbHours + 'h', pillText: rem === 0 ? 'Reta final!' : 'Faltam ~' + rem + 'h' };
       });
       const buildSection = (title, items, isAlmost) => {
         const sec = document.createElement('div'); sec.className = 'vibe-section';
@@ -1814,16 +1466,15 @@
         sec.appendChild(car); return sec;
       };
       container.appendChild(buildSection('Falta pouco pra zerar', almost, true));
-      container.appendChild(buildSection('Curtos (até 15h)', pending.filter(g => getPlayedHours(g) < 5 && g.hltbHours <= 15).map(g => ({ game: g, metaText: '~' + g.hltbHours + 'h', pillText: 'Curto' })), false));
-      container.appendChild(buildSection('Médios / Longos', pending.filter(g => getPlayedHours(g) < 5 && g.hltbHours > 15).map(g => ({ game: g, metaText: '~' + g.hltbHours + 'h', pillText: 'Campanha' })), false));
+      container.appendChild(buildSection('Curtos (até 15h)', pending.filter(g => (g.psn?.hours || 0) < 5 && g.hltbHours <= 15).map(g => ({ game: g, metaText: '~' + g.hltbHours + 'h', pillText: 'Curto' })), false));
+      container.appendChild(buildSection('Médios / Longos', pending.filter(g => (g.psn?.hours || 0) < 5 && g.hltbHours > 15).map(g => ({ game: g, metaText: '~' + g.hltbHours + 'h', pillText: 'Campanha' })), false));
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (document.getElementById('dropReasonModalBackdrop').classList.contains('open')) closeDropReasonModal();
         else if (document.getElementById('gameModalBackdrop').classList.contains('open')) closeGameModal();
-        else if (document.getElementById('platformModalBackdrop').classList.contains('open')) closePlatformModal();
-        else if (document.getElementById('batchPlatformModalBackdrop').classList.contains('open')) closeBatchPlatformModal();
+        else if (document.getElementById('psnModalBackdrop').classList.contains('open')) closePsnModal();
         else if (document.getElementById('batchTagModalBackdrop').classList.contains('open')) closeBatchTagModal();
         else if (isSelectionMode) exitSelectionMode();
       }
